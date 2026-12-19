@@ -7,9 +7,10 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Nothing Rulles Origins (NTHRLS Origins) — Toko parfum dan apparel custom asal Bogor.">
   <meta name="theme-color" content="#0A0A0A">
-  <meta property="og:title" content="<?= ogTitle ?>">
-  <meta property="og:description" content="<?= ogDesc ?>">
-  <meta property="og:image" content="<?= ogImage ?>">
+  <meta property="og:title" content="Nothing Rulles Origins">
+  <meta property="og:description" content="ARCHIVE 2026 • FRAGRANCE &amp; CUSTOM APPAREL">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1600&q=80">
+  <title>NTHRLS Origins — Fragrance &amp; Apparel</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='bold' fill='%23FFFFFF' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
   <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
@@ -734,11 +735,73 @@
 
   <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-20 right-4 z-50 max-w-[calc(100vw-2rem)] bg-[#0A0A0A] text-white px-4 py-3 text-[11px] uppercase shadow-xl"></div>
 
-  <script type="application/json" id="serverInitialData"><?!= initialDataJson ?></script>
-  <script type="application/json" id="serverInitialError"><?!= initialError ?></script>
   <script type="application/ld+json" id="productJsonLd">{}</script>
 
   <script>
+    // =========================================================================
+    // KONFIGURASI KONEKSI KE GOOGLE APPS SCRIPT (GANTI DENGAN URL /exec ANDA)
+    // =========================================================================
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/GANTI_DENGAN_DEPLOYMENT_ID_ANDA/exec";
+
+    // Polyfill google.script.run agar berjalan di GitHub Pages via fetch() doPost
+    window.google = window.google || {};
+    window.google.script = window.google.script || {};
+    (function() {
+      const ALLOWED_FNS = [
+        'getStoreData', 'generateCaptcha', 'checkPromoCode', 'trackOrderPublic',
+        'requestDataPrivacyAction', 'searchShippingDestination', 'calculateShippingRates',
+        'submitOrder', 'requestRegisterOtp', 'registerCustomerAccount', 'loginCustomerAccount',
+        'verifyCustomerSession', 'logoutCustomerAccount', 'getCustomerOrders',
+        'requestPasswordReset', 'resetCustomerPassword', 'loginAdminSession',
+        'logoutAdminSession', 'getAdminOverview', 'saveProduct', 'toggleProductArchiveAdmin',
+        'deleteProduct', 'uploadProductImage', 'uploadHeroPosterImage', 'savePromoAdmin',
+        'deletePromoAdmin', 'updateOrderStatus', 'updateOrderResiAdmin', 'deleteOrderAdmin',
+        'deleteAccountAdmin', 'saveStoreSettingsAdmin', 'syncExchangeRateAdmin',
+        'updateKomerceApiKeyAdmin', 'changeAdminPin', 'setStaffPinAdmin',
+        'saveSizeGuidesAdmin', 'exportBackupAdmin', 'cleanTestData'
+      ];
+
+      function makeRunner(successCb, failureCb) {
+        const runner = {
+          withSuccessHandler: function(fn) { return makeRunner(fn, failureCb); },
+          withFailureHandler: function(fn) { return makeRunner(successCb, fn); }
+        };
+        ALLOWED_FNS.forEach(function(fnName) {
+          runner[fnName] = function() {
+            const args = Array.prototype.slice.call(arguments);
+            if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.indexOf('GANTI_DENGAN_DEPLOYMENT_ID_ANDA') !== -1) {
+              const err = new Error('URL Google Apps Script (GAS_WEB_APP_URL) belum diisi pada file HTML.');
+              if (failureCb) failureCb(err); else console.error(err);
+              return;
+            }
+            fetch(GAS_WEB_APP_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ fn: fnName, args: args })
+            })
+            .then(function(res) { return res.json(); })
+            .then(function(json) {
+              if (json && json.ok) {
+                if (successCb) successCb(json.data);
+              } else {
+                const err = new Error((json && json.error) || 'Terjadi kesalahan pada server.');
+                if (failureCb) failureCb(err); else console.error(err);
+              }
+            })
+            .catch(function(err) {
+              if (failureCb) failureCb(err); else console.error(err);
+            });
+          };
+        });
+        return runner;
+      }
+
+      window.google.script.run = makeRunner(null, null);
+    })();
+
+    const SERVER_INITIAL_DATA = null;
+    const SERVER_INITIAL_ERROR = '';
+
     function escapeHtml(str) {
       const div = document.createElement('div');
       div.textContent = String(str == null ? '' : str);
@@ -832,17 +895,6 @@
     let countdownTimer = null;
     let lastFocusedEl = null;
     let activeOverlayStack = [];
-
-    function readServerJson_(id, fallback) {
-      try {
-        const el = document.getElementById(id);
-        if (!el) return fallback;
-        const v = JSON.parse(el.textContent);
-        return (v === null || v === undefined) ? fallback : v;
-      } catch (e) { return fallback; }
-    }
-    const SERVER_INITIAL_DATA = readServerJson_('serverInitialData', null);
-    const SERVER_INITIAL_ERROR = readServerJson_('serverInitialError', '');
 
     function formatIDR(num) { return 'IDR ' + Number(num || 0).toLocaleString('id-ID'); }
     function formatPrice(idr) {
