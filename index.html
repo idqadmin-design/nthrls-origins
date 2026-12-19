@@ -739,64 +739,52 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI KONEKSI KE GOOGLE APPS SCRIPT (GANTI DENGAN URL /exec ANDA)
+    // CUKUP GANTI 1 BARIS INI DENGAN URL WEB APP (/exec) APPS SCRIPT ANDA
     // =========================================================================
-    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/GANTI_DENGAN_DEPLOYMENT_ID_ANDA/exec";
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx7qWJ3snv65rCxU6I8K4H_wMVJGZbOPqQaSbeEzVnmIoayfiZtaqEe3BHovsCq0Q90/exec";
 
-    // Polyfill google.script.run agar berjalan di GitHub Pages via fetch() doPost
+    // Penghubung otomatis google.script.run -> doPost() Apps Script untuk GitHub Pages
     window.google = window.google || {};
     window.google.script = window.google.script || {};
-    (function() {
-      const ALLOWED_FNS = [
-        'getStoreData', 'generateCaptcha', 'checkPromoCode', 'trackOrderPublic',
-        'requestDataPrivacyAction', 'searchShippingDestination', 'calculateShippingRates',
-        'submitOrder', 'requestRegisterOtp', 'registerCustomerAccount', 'loginCustomerAccount',
-        'verifyCustomerSession', 'logoutCustomerAccount', 'getCustomerOrders',
-        'requestPasswordReset', 'resetCustomerPassword', 'loginAdminSession',
-        'logoutAdminSession', 'getAdminOverview', 'saveProduct', 'toggleProductArchiveAdmin',
-        'deleteProduct', 'uploadProductImage', 'uploadHeroPosterImage', 'savePromoAdmin',
-        'deletePromoAdmin', 'updateOrderStatus', 'updateOrderResiAdmin', 'deleteOrderAdmin',
-        'deleteAccountAdmin', 'saveStoreSettingsAdmin', 'syncExchangeRateAdmin',
-        'updateKomerceApiKeyAdmin', 'changeAdminPin', 'setStaffPinAdmin',
-        'saveSizeGuidesAdmin', 'exportBackupAdmin', 'cleanTestData'
-      ];
-
-      function makeRunner(successCb, failureCb) {
-        const runner = {
-          withSuccessHandler: function(fn) { return makeRunner(fn, failureCb); },
-          withFailureHandler: function(fn) { return makeRunner(successCb, fn); }
-        };
-        ALLOWED_FNS.forEach(function(fnName) {
-          runner[fnName] = function() {
-            const args = Array.prototype.slice.call(arguments);
-            if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.indexOf('GANTI_DENGAN_DEPLOYMENT_ID_ANDA') !== -1) {
-              const err = new Error('URL Google Apps Script (GAS_WEB_APP_URL) belum diisi pada file HTML.');
-              if (failureCb) failureCb(err); else console.error(err);
-              return;
+    window.google.script.run = (function () {
+      function createRunner(onSuccess, onFailure) {
+        return new Proxy({}, {
+          get: function (_target, fnName) {
+            if (fnName === "withSuccessHandler") {
+              return function (cb) { return createRunner(cb, onFailure); };
             }
-            fetch(GAS_WEB_APP_URL, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({ fn: fnName, args: args })
-            })
-            .then(function(res) { return res.json(); })
-            .then(function(json) {
-              if (json && json.ok) {
-                if (successCb) successCb(json.data);
-              } else {
-                const err = new Error((json && json.error) || 'Terjadi kesalahan pada server.');
-                if (failureCb) failureCb(err); else console.error(err);
+            if (fnName === "withFailureHandler") {
+              return function (cb) { return createRunner(onSuccess, cb); };
+            }
+            return function (...args) {
+              if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.indexOf("DEPLOYMENT_ID_ANDA") !== -1) {
+                var cfgErr = new Error("URL Google Apps Script (GAS_WEB_APP_URL) belum diganti.");
+                if (typeof onFailure === "function") onFailure(cfgErr);
+                else console.error(cfgErr);
+                return;
               }
-            })
-            .catch(function(err) {
-              if (failureCb) failureCb(err); else console.error(err);
-            });
-          };
+              fetch(GAS_WEB_APP_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ fn: String(fnName), args: args })
+              })
+                .then(function (resp) { return resp.json(); })
+                .then(function (res) {
+                  if (res && res.ok) {
+                    if (typeof onSuccess === "function") onSuccess(res.data);
+                  } else {
+                    var err = new Error((res && res.error) || "Permintaan gagal.");
+                    if (typeof onFailure === "function") onFailure(err);
+                  }
+                })
+                .catch(function (err) {
+                  if (typeof onFailure === "function") onFailure(err);
+                });
+            };
+          }
         });
-        return runner;
       }
-
-      window.google.script.run = makeRunner(null, null);
+      return createRunner(null, null);
     })();
 
     const SERVER_INITIAL_DATA = null;
