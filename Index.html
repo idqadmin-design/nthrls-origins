@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Nothing Rulles Origins (NTHRLS Origins) — Toko parfum dan apparel custom asal Bogor.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta property="og:title" content="<?= ogTitle ?>">
+  <meta property="og:description" content="<?= ogDesc ?>">
+  <meta property="og:image" content="<?= ogImage ?>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='bold' fill='%23FFFFFF' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { border-radius: 0px !important; box-sizing: border-box; }
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; margin: 0; padding: 0; font-family: 'Inter', sans-serif; color: #0A0A0A; background: #FFF; font-size: 14px; }
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .gallery-snap { scroll-snap-type: x mandatory; scroll-behavior: smooth; }
+    .gallery-slide { scroll-snap-align: start; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; width: 100%; }
+    .catalog-grid.hidden { display: none !important; }
+    @media (min-width: 1024px) { .catalog-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem 1.5rem; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#0A0A0A] selection:text-white">
+  <div id="storefrontView" class="w-full max-w-full overflow-x-hidden">
+    <div id="regionNoticeBar" class="hidden bg-[#F5F5F5] border-b border-[#E0E0E0] text-[#0A0A0A] text-[11px] px-4 py-2">
+      <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p id="regionNoticeText" class="text-center sm:text-left text-[#333]"></p>
+        <div class="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.14em]">
+          <button onclick="openRegionModal()" class="underline">Ubah Wilayah</button>
+          <button onclick="dismissRegionNotice()" class="bg-[#0A0A0A] text-white px-3 py-1">Lanjut</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="announcementBar" class="w-full bg-[#0A0A0A] text-white text-[11px] tracking-[0.16em] uppercase text-center py-2 px-3 font-medium">
+      NTHRLS ORIGINS • FRAGRANCE &amp; APPAREL
+    </div>
+
+    <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E5E5E5]">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <button onclick="toggleMobileMenu(true)" class="lg:hidden p-1.5" aria-label="Buka menu navigasi">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <a href="#/" onclick="selectStoreTab('Home'); return false;" class="font-display text-xs sm:text-xl font-bold tracking-[0.18em] uppercase truncate">
+            <span id="brandNameNav">NTHRLS Origins</span>
+          </a>
+        </div>
+        <nav class="hidden lg:flex items-center gap-7 text-[11px] font-medium tracking-[0.16em] uppercase text-[#595959]">
+          <button onclick="selectStoreTab('Home')" data-nav="Home" class="nav-link text-[#0A0A0A] border-b border-[#0A0A0A] pb-0.5">HOME</button>
+          <button onclick="selectStoreTab('NewArrivals')" data-nav="NewArrivals" class="nav-link hover:text-[#0A0A0A]">NEW ARRIVALS</button>
+          <button onclick="selectStoreTab('Semua')" data-nav="Semua" class="nav-link hover:text-[#0A0A0A]">ALL PRODUCTS</button>
+          <button onclick="selectStoreTab('Perfume')" data-nav="Perfume" class="nav-link hover:text-[#0A0A0A]">FRAGRANCE</button>
+          <button onclick="selectStoreTab('Sablon Kaos')" data-nav="Sablon Kaos" class="nav-link hover:text-[#0A0A0A]">APPAREL</button>
+        </nav>
+        <div class="flex items-center gap-3 sm:gap-5 text-[11px] font-medium tracking-[0.12em] uppercase shrink-0">
+          <button onclick="openRegionModal()" id="navRegionBtn" aria-label="Pilih wilayah dan mata uang" class="hidden md:inline-flex border border-[#E5E5E5] px-2 py-1 font-mono-num text-[11px]">ID / IDR</button>
+          <button onclick="toggleSearchBar()" aria-label="Cari produk"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></button>
+          <button onclick="openAccountModal()" id="navAccountBtn" class="hidden sm:inline hover:underline">ACCOUNT</button>
+          <button onclick="openTrackModal()" class="hidden sm:inline hover:underline">TRACK</button>
+          <button onclick="openAdminGate()" class="hidden sm:inline text-[#595959] hover:text-[#0A0A0A] hover:underline">ADMIN</button>
+          <button onclick="toggleCart(true)" aria-label="Buka keranjang belanja" class="font-semibold">BAG <span id="cartBadge" class="font-mono-num">(0)</span></button>
+        </div>
+      </div>
+      <div id="searchBarWrap" class="hidden border-t border-[#E5E5E5] bg-[#FAFAFA]">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-3 flex gap-3">
+          <input type="text" id="searchInput" oninput="renderProducts()" placeholder="CARI PARFUM ATAU APPAREL..." class="flex-1 bg-transparent text-xs uppercase outline-none">
+          <button onclick="document.getElementById('searchInput').value=''; renderProducts(); toggleSearchBar();" class="text-[11px] uppercase text-[#595959]">TUTUP</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="mobileMenuDrawer" role="dialog" aria-modal="true" aria-label="Menu navigasi" class="hidden fixed inset-0 z-50 bg-black/50 flex">
+      <div class="bg-white w-72 max-w-[85vw] h-full flex flex-col justify-between p-6">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-[#E5E5E5] mb-5">
+            <span class="font-display text-sm font-bold tracking-[0.2em] uppercase">MENU</span>
+            <button onclick="toggleMobileMenu(false)" aria-label="Tutup menu" class="w-8 h-8">✕</button>
+          </div>
+          <div class="flex flex-col gap-4 text-xs font-medium tracking-[0.18em] uppercase">
+            <button onclick="toggleMobileMenu(false); selectStoreTab('Home');" class="text-left">HOME</button>
+            <button onclick="toggleMobileMenu(false); selectStoreTab('NewArrivals');" class="text-left font-semibold">NEW ARRIVALS</button>
+            <button onclick="toggleMobileMenu(false); selectStoreTab('Semua');" class="text-left">ALL PRODUCTS</button>
+            <button onclick="toggleMobileMenu(false); selectStoreTab('Perfume');" class="text-left">FRAGRANCE</button>
+            <button onclick="toggleMobileMenu(false); selectStoreTab('Sablon Kaos');" class="text-left">APPAREL</button>
+          </div>
+        </div>
+        <div class="border-t border-[#E5E5E5] pt-4 flex flex-col gap-3 text-[11px] font-medium uppercase text-[#595959]">
+          <button onclick="toggleMobileMenu(false); openRegionModal();" id="mobileRegionBtn" class="text-left">REGION: ID / IDR</button>
+          <button onclick="toggleMobileMenu(false); openAccountModal();" id="mobileAccountBtn" class="text-left">ACCOUNT / LOGIN</button>
+          <button onclick="toggleMobileMenu(false); openTrackModal();" class="text-left">TRACK ORDER</button>
+          <button onclick="toggleMobileMenu(false); openAdminGate();" class="text-left">ADMIN CONSOLE</button>
+        </div>
+      </div>
+      <div class="flex-1" onclick="toggleMobileMenu(false)"></div>
+    </div>
+
+    <section id="heroSection" class="relative w-full min-h-[76svh] sm:min-h-[84vh] bg-[#0A0A0A] text-white overflow-hidden flex items-center justify-center">
+      <video id="heroVideo" autoplay loop muted playsinline poster="" class="absolute inset-0 w-full h-full object-cover opacity-55 grayscale">
+        <source id="heroVideoSrc" src="" type="video/mp4">
+      </video>
+      <div class="absolute inset-0 bg-black/45"></div>
+      <div class="relative z-10 text-center px-5 max-w-3xl mx-auto">
+        <p id="heroSubtitleEl" class="text-[11px] tracking-[0.28em] uppercase text-white/90 mb-4 font-medium">ARCHIVE 2026 • FRAGRANCE &amp; CUSTOM APPAREL</p>
+        <h1 id="brandNameHero" class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-[0.18em] uppercase leading-tight mb-8">NOTHING RULLES ORIGINS</h1>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button onclick="selectStoreTab('Semua')" class="w-full sm:w-auto bg-white text-[#0A0A0A] px-9 py-3.5 text-[11px] font-semibold tracking-[0.2em] uppercase">SHOP HERE</button>
+          <button onclick="selectStoreTab('NewArrivals')" class="w-full sm:w-auto border border-white/85 text-white px-7 py-3.5 text-[11px] font-medium tracking-[0.2em] uppercase">NEW ARRIVALS</button>
+        </div>
+      </div>
+    </section>
+
+    <main id="catalog" class="hidden max-w-[1440px] mx-auto px-4 sm:px-8 py-14 sm:py-20">
+      <div class="mb-8">
+        <span id="catalogSectionSub" class="text-[11px] tracking-[0.24em] uppercase text-[#595959] block mb-1">COMPLETE ARCHIVE</span>
+        <h2 id="catalogSectionTitle" class="font-display text-2xl sm:text-4xl font-bold tracking-[0.16em] uppercase">ALL PRODUCTS</h2>
+      </div>
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[#E5E5E5] mb-10">
+        <div class="flex items-center gap-6 overflow-x-auto hide-scrollbar text-[11px] font-medium tracking-[0.16em] uppercase">
+          <button onclick="selectStoreTab('Semua')" data-pill="Semua" class="pill-btn text-[#0A0A0A] border-b border-[#0A0A0A] pb-1 whitespace-nowrap">ALL PRODUCTS</button>
+          <button onclick="selectStoreTab('NewArrivals')" data-pill="NewArrivals" class="pill-btn text-[#595959] pb-1 whitespace-nowrap">NEW ARRIVALS</button>
+          <button onclick="selectStoreTab('Perfume')" data-pill="Perfume" class="pill-btn text-[#595959] pb-1 whitespace-nowrap">FRAGRANCE</button>
+          <button onclick="selectStoreTab('Sablon Kaos')" data-pill="Sablon Kaos" class="pill-btn text-[#595959] pb-1 whitespace-nowrap">APPAREL</button>
+        </div>
+        <div class="flex items-center justify-between md:justify-end gap-4">
+          <span id="productCount" class="text-[11px] uppercase text-[#595959] font-mono-num">LOADING...</span>
+          <select id="sortSelect" onchange="renderProducts()" aria-label="Urutkan produk" class="text-[11px] uppercase bg-white border border-[#E5E5E5] px-3 py-2 outline-none">
+            <option value="default">SORT: FEATURED</option>
+            <option value="price-asc">PRICE: LOW TO HIGH</option>
+            <option value="price-desc">PRICE: HIGH TO LOW</option>
+          </select>
+        </div>
+      </div>
+      <div id="loadingState" class="catalog-grid">
+        <div class="animate-pulse"><div class="aspect-[3/4] bg-[#F2F2F2] mb-2"></div><div class="h-3 bg-[#F2F2F2] w-2/3"></div></div>
+        <div class="animate-pulse"><div class="aspect-[3/4] bg-[#F2F2F2] mb-2"></div><div class="h-3 bg-[#F2F2F2] w-2/3"></div></div>
+      </div>
+      <div id="productGrid" class="hidden"></div>
+      <div id="emptyState" class="hidden text-center py-20 text-xs text-[#595959]">Tidak ada produk ditemukan.</div>
+    </main>
+
+    <footer class="border-t border-[#E5E5E5] bg-white mt-12">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-[11px]">
+        <div>
+          <div id="brandNameFooter" class="font-display text-base font-bold tracking-[0.22em] uppercase mb-2">NOTHING RULLES ORIGINS</div>
+          <p class="text-[#595959] leading-relaxed max-w-xs">Contemporary fragrance &amp; custom apparel studio.</p>
+          <p id="footerCsPhone" class="text-[#0A0A0A] font-mono-num mt-1.5"></p>
+        </div>
+        <div class="uppercase tracking-[0.12em] space-y-2 text-[#595959]">
+          <div class="text-[#0A0A0A] font-semibold">BANTUAN &amp; KEBIJAKAN</div>
+          <div><button onclick="openPolicyModal('terms')" class="hover:text-[#0A0A0A] underline">Syarat &amp; Ketentuan</button></div>
+          <div><button onclick="openPolicyModal('return')" class="hover:text-[#0A0A0A] underline">Kebijakan Retur</button></div>
+          <div><button onclick="openPolicyModal('shipping')" class="hover:text-[#0A0A0A] underline">Kebijakan Pengiriman</button></div>
+          <div><button onclick="openPolicyModal('about')" class="hover:text-[#0A0A0A] underline">Tentang &amp; Kontak</button></div>
+          <div><button onclick="openPolicyModal('faq')" class="hover:text-[#0A0A0A] underline">FAQ</button></div>
+        </div>
+        <div class="md:text-right uppercase tracking-[0.14em] text-[#595959] space-y-2">
+          <div><button onclick="openRegionModal()" class="hover:text-[#0A0A0A] underline">COUNTRY / CURRENCY</button></div>
+          <div><button onclick="openAccountModal()" class="hover:text-[#0A0A0A] underline">ACCOUNT / LOGIN</button></div>
+          <div><button onclick="openTrackModal()" class="hover:text-[#0A0A0A] underline">TRACK ORDER</button></div>
+          <div><button onclick="openPrivacyModal()" class="hover:text-[#0A0A0A] underline">KEBIJAKAN PRIVASI (UU PDP)</button></div>
+          <p class="pt-3 text-[11px] text-[#595959]">&copy; 2026 NTHRLS ORIGINS.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="liveChatRoot" class="fixed bottom-4 right-4 z-40">
+    <button id="liveChatToggleBtn" onclick="toggleLiveChat(true)" aria-label="Buka live chat" class="bg-[#0A0A0A] text-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] shadow-xl">LIVE CHAT</button>
+    <div id="liveChatPanel" role="dialog" aria-modal="true" aria-label="Live support chat" class="hidden w-[340px] max-w-[calc(100vw-2rem)] bg-white border border-[#0A0A0A] shadow-2xl flex flex-col max-h-[75vh]">
+      <div class="bg-[#0A0A0A] text-white p-4 flex justify-between items-start gap-2">
+        <div>
+          <div class="font-display text-xs font-bold tracking-[0.18em] uppercase">LIVE SUPPORT</div>
+          <div class="text-[11px] text-white/80 font-mono-num">CS: <a id="chatHeaderPhoneLink" href="#" class="underline text-white">-</a></div>
+        </div>
+        <button onclick="toggleLiveChat(false)" aria-label="Tutup chat" class="w-7 h-7">✕</button>
+      </div>
+      <div class="bg-[#FAFAFA] border-b border-[#E5E5E5] px-4 py-2 flex justify-between text-[11px]">
+        <span class="text-[#595959]">Butuh admin langsung?</span>
+        <a id="chatDirectWaLink" href="#" target="_blank" rel="noopener noreferrer" class="font-semibold uppercase underline">WHATSAPP CS →</a>
+      </div>
+      <div id="liveChatMessages" class="flex-1 overflow-y-auto p-4 space-y-2.5 text-xs min-h-[200px] max-h-[300px]"></div>
+      <form onsubmit="handleLiveChatSubmit(event)" class="p-3 border-t border-[#E5E5E5] flex gap-2">
+        <input type="text" id="liveChatInput" maxlength="300" placeholder="Tulis pesan..." class="flex-1 border border-[#D4D4D4] px-3 py-2 text-xs outline-none">
+        <button type="submit" class="bg-[#0A0A0A] text-white px-4 py-2 text-[11px] font-semibold uppercase">KIRIM</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminPageView" class="hidden min-h-screen bg-[#F8F8F8]">
+    <header class="bg-[#0A0A0A] text-white sticky top-0 z-40">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span id="brandNameAdmin" class="font-display text-sm font-bold tracking-[0.2em] uppercase">NTHRLS ORIGINS</span>
+          <span id="adminRoleBadge" class="text-[11px] border border-white/40 px-2 py-0.5 font-mono-num">OWNER</span>
+        </div>
+        <div class="flex items-center gap-4 text-[11px] uppercase">
+          <button onclick="exitAdminPage()" class="hover:underline">← TOKO</button>
+          <button onclick="logoutAdmin()" class="bg-white text-[#0A0A0A] px-3 py-1.5 font-semibold">LOGOUT</button>
+        </div>
+      </div>
+    </header>
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-8">
+      <div id="adminLowStockAlert" class="hidden mb-5 border border-amber-500 bg-amber-50 text-amber-950 px-4 py-3 text-xs"></div>
+      <div class="grid grid-cols-2 lg:grid-cols-6 gap-4 mb-7">
+        <div class="bg-white border border-[#E5E5E5] p-4"><div class="text-[11px] uppercase text-[#595959]">TOTAL OMZET</div><div id="kpiRevenue" class="font-mono-num text-base font-semibold">IDR 0</div></div>
+        <div class="owner-only-el bg-white border border-[#E5E5E5] p-4"><div class="text-[11px] uppercase text-[#595959]">LABA KOTOR (DONE)</div><div id="kpiProfit" class="font-mono-num text-base font-semibold text-emerald-700">IDR 0</div></div>
+        <div class="bg-white border border-[#E5E5E5] p-4"><div class="text-[11px] uppercase text-[#595959]">TOTAL PESANAN</div><div id="kpiOrders" class="font-mono-num text-base font-semibold">0</div></div>
+        <div class="bg-white border border-[#E5E5E5] p-4"><div class="text-[11px] uppercase text-[#595959]">PRODUK AKTIF</div><div id="kpiProducts" class="font-mono-num text-base font-semibold">0</div></div>
+        <div class="owner-only-el bg-white border border-[#E5E5E5] p-4"><div class="text-[11px] uppercase text-[#595959]">TOTAL AKUN</div><div id="kpiMembers" class="font-mono-num text-base font-semibold">0</div></div>
+        <div class="owner-only-el bg-white border border-[#E5E5E5] p-4"><div class="text-[11px] uppercase text-[#595959]">KUOTA EMAIL</div><div id="kpiEmailQuota" class="font-mono-num text-base font-semibold">-</div></div>
+      </div>
+
+      <div class="flex overflow-x-auto hide-scrollbar border-b border-[#E5E5E5] mb-6 gap-6 text-[11px] font-semibold uppercase">
+        <button onclick="switchAdminTab('dashboard')" id="tabBtnDashboard" class="pb-3 border-b-2 border-[#0A0A0A] text-[#0A0A0A]">DASHBOARD</button>
+        <button onclick="switchAdminTab('products')" id="tabBtnProducts" class="pb-3 border-b-2 border-transparent text-[#595959]">PRODUK</button>
+        <button onclick="switchAdminTab('promos')" id="tabBtnPromos" class="owner-only-el pb-3 border-b-2 border-transparent text-[#595959]">PROMO</button>
+        <button onclick="switchAdminTab('orders')" id="tabBtnOrders" class="pb-3 border-b-2 border-transparent text-[#595959]">PESANAN &amp; RESI</button>
+        <button onclick="switchAdminTab('members')" id="tabBtnMembers" class="owner-only-el pb-3 border-b-2 border-transparent text-[#595959]">AKUN</button>
+        <button onclick="switchAdminTab('audit')" id="tabBtnAudit" class="owner-only-el pb-3 border-b-2 border-transparent text-[#595959]">AUDIT LOG</button>
+        <button onclick="switchAdminTab('settings')" id="tabBtnSettings" class="owner-only-el pb-3 border-b-2 border-transparent text-[#595959]">PENGATURAN</button>
+      </div>
+
+      <div id="adminTabDashboard" class="bg-white border border-[#E5E5E5] p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="font-display text-base font-bold uppercase">PENJUALAN 8 MINGGU TERAKHIR</h3>
+          <button onclick="refreshAdminData()" class="border border-[#0A0A0A] px-3 py-1.5 text-[11px] font-semibold uppercase">REFRESH</button>
+        </div>
+        <div class="relative h-72 w-full"><canvas id="weeklySalesChart"></canvas></div>
+      </div>
+
+      <div id="adminTabProducts" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white border border-[#E5E5E5] p-5">
+          <div class="flex justify-between items-center mb-4">
+            <h3 id="prodFormTitle" class="font-display text-sm font-bold uppercase">TAMBAH / EDIT PRODUK</h3>
+            <button type="button" id="cancelEditBtn" onclick="resetProductForm()" class="hidden text-[11px] underline text-[#595959]">BATAL</button>
+          </div>
+          <form id="productForm" onsubmit="handleSaveProduct(event)" class="space-y-3 text-xs">
+            <input type="hidden" id="pEditId" value="">
+            <input type="text" id="pNama" required maxlength="120" placeholder="Nama Produk *" class="w-full border border-[#D4D4D4] px-3 py-2">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="pKategori" onchange="updateAdminCategoryHint()" class="border border-[#D4D4D4] px-2 py-2 bg-white">
+                <option value="Perfume">Perfume</option>
+                <option value="Sablon Kaos">Sablon Kaos</option>
+                <option value="Kaos / T-Shirt">Kaos / T-Shirt</option>
+                <option value="Kemeja">Kemeja</option>
+                <option value="Polo Shirt">Polo Shirt</option>
+                <option value="Long Sleeve">Long Sleeve</option>
+                <option value="Jersey">Jersey</option>
+                <option value="Jacket Distro">Jacket Distro</option>
+                <option value="Hoodie">Hoodie</option>
+                <option value="Sweater / Crewneck">Sweater / Crewneck</option>
+                <option value="Jaket Coach / Windbreaker">Jaket Coach</option>
+                <option value="Jaket Denim">Jaket Denim</option>
+                <option value="Bomber Jacket">Bomber Jacket</option>
+                <option value="Varsity Jacket">Varsity Jacket</option>
+                <option value="Celana Panjang">Celana Panjang</option>
+                <option value="Celana Pendek">Celana Pendek</option>
+                <option value="Cargo Pants">Cargo Pants</option>
+                <option value="Chino Pants">Chino Pants</option>
+                <option value="Denim / Jeans">Denim / Jeans</option>
+                <option value="Topi / Cap">Topi / Cap</option>
+                <option value="Totebag / Tas">Totebag / Tas</option>
+                <option value="Aksesoris Apparel">Aksesoris Apparel</option>
+              </select>
+              <select id="pBadge" class="border border-[#D4D4D4] px-2 py-2 bg-white">
+                <option value="">Tanpa Badge</option><option value="NEW">NEW</option><option value="BEST SELLER">BEST SELLER</option><option value="LIMITED">LIMITED</option>
+              </select>
+            </div>
+            <label class="flex items-center gap-2"><input type="checkbox" id="pIsNewArrival" class="accent-[#0A0A0A]"> Tampilkan di NEW ARRIVALS</label>
+            <p id="adminCatGuideHint" class="text-[11px] text-[#595959] bg-[#FAFAFA] border border-[#E5E5E5] p-2">Perfume: tanpa panduan ukuran baju.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <input type="number" id="pHarga" required min="0" placeholder="Harga *" class="owner-only-el border border-[#D4D4D4] px-2 py-2 font-mono-num">
+              <input type="number" id="pModalHpp" min="0" value="0" placeholder="HPP" class="owner-only-el border border-[#D4D4D4] px-2 py-2 font-mono-num">
+              <input type="number" id="pStok" required min="0" value="10" placeholder="Stok *" class="border border-[#D4D4D4] px-2 py-2 font-mono-num">
+              <input type="number" id="pBerat" required min="50" value="220" placeholder="Berat gr" class="border border-[#D4D4D4] px-2 py-2 font-mono-num">
+            </div>
+            <input type="text" id="pVarian" required maxlength="300" placeholder="Varian (Nama:Harga atau Nama:Harga:Stok)" class="owner-only-el w-full border border-[#D4D4D4] px-3 py-2">
+            <div class="border border-[#E5E5E5] bg-[#FAFAFA] p-3 space-y-2">
+              <div class="flex justify-between text-[11px] font-semibold"><span>FOTO (MAKS 6)</span><span id="adminImgCountLabel">0/6</span></div>
+              <input type="file" id="pFileInput" accept="image/png,image/jpeg" multiple onchange="handleMultiImageSelect(event)" class="text-[11px] w-full">
+              <p id="uploadStatusText" class="text-[11px] text-[#595959]"></p>
+              <div class="flex gap-2">
+                <input type="url" id="pGambarUrlInput" placeholder="Atau URL https://..." class="flex-1 bg-white border border-[#D4D4D4] px-2 py-1.5">
+                <button type="button" onclick="addAdminImageUrlManual()" class="border border-[#0A0A0A] px-3 py-1.5 text-[11px] font-semibold">+ TAMBAH</button>
+              </div>
+              <div id="adminMultiImgPreview" class="flex gap-2 overflow-x-auto"></div>
+            </div>
+            <textarea id="pDeskripsi" rows="3" maxlength="500" placeholder="Deskripsi..." class="w-full border border-[#D4D4D4] px-3 py-2"></textarea>
+            <button type="submit" id="btnSaveProduct" class="w-full bg-[#0A0A0A] text-white py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em]">SIMPAN PRODUK</button>
+          </form>
+        </div>
+        <div class="lg:col-span-7 bg-white border border-[#E5E5E5] p-5">
+          <h3 class="font-display text-sm font-bold uppercase mb-4">DAFTAR PRODUK</h3>
+          <div id="adminProductList" class="space-y-2.5 max-h-[640px] overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <div id="adminTabPromos" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white border border-[#E5E5E5] p-5">
+          <h3 class="font-display text-sm font-bold uppercase mb-4">TAMBAH / UPDATE PROMO</h3>
+          <form id="promoForm" onsubmit="handleSavePromo(event)" class="space-y-3 text-xs">
+            <input type="text" id="prCode" required maxlength="25" placeholder="KODE PROMO *" class="w-full border border-[#D4D4D4] px-3 py-2 uppercase font-mono-num">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="prType" class="border border-[#D4D4D4] px-2 py-2 bg-white"><option value="percent">Persen (%)</option><option value="fixed">Tetap (IDR)</option></select>
+              <input type="number" id="prValue" required min="1" placeholder="Nilai *" class="border border-[#D4D4D4] px-2 py-2 font-mono-num">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="number" id="prMinPurchase" min="0" value="0" placeholder="Min Belanja" class="border border-[#D4D4D4] px-2 py-2 font-mono-num">
+              <input type="number" id="prMaxUses" min="0" value="0" placeholder="Kuota (0=bebas)" class="border border-[#D4D4D4] px-2 py-2 font-mono-num">
+            </div>
+            <input type="date" id="prExpiresAt" class="w-full border border-[#D4D4D4] px-3 py-2 font-mono-num">
+            <label class="flex items-center gap-2"><input type="checkbox" id="prOnePerPhone" checked class="accent-[#0A0A0A]"> 1x pakai per WA &amp; Akun</label>
+            <input type="text" id="prLabel" maxlength="60" placeholder="Label tampilan" class="w-full border border-[#D4D4D4] px-3 py-2">
+            <button type="submit" id="btnSavePromo" class="w-full bg-[#0A0A0A] text-white py-2.5 text-[11px] font-semibold uppercase">SIMPAN PROMO</button>
+          </form>
+        </div>
+        <div class="lg:col-span-7 bg-white border border-[#E5E5E5] p-5">
+          <h3 class="font-display text-sm font-bold uppercase mb-4">PROMO AKTIF</h3>
+          <div id="adminPromoList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div id="adminTabOrders" class="hidden bg-white border border-[#E5E5E5] p-5 space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <h3 class="font-display text-sm font-bold uppercase">PESANAN &amp; E-RESI</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <input type="text" id="ordSearchInput" placeholder="Cari Order ID / Nama / WA" class="border border-[#D4D4D4] px-2.5 py-1.5">
+            <input type="date" id="ordDateFrom" aria-label="Tanggal mulai" class="border border-[#D4D4D4] px-2 py-1.5 font-mono-num">
+            <input type="date" id="ordDateTo" aria-label="Tanggal selesai" class="border border-[#D4D4D4] px-2 py-1.5 font-mono-num">
+            <select id="ordStatusFilter" class="border border-[#D4D4D4] px-2 py-1.5 bg-white">
+              <option value="ALL">Semua Status</option>
+              <option value="Pending">Pending</option><option value="Diproses">Diproses</option>
+              <option value="Dikirim">Dikirim</option><option value="Selesai">Selesai</option>
+              <option value="Done">Done</option><option value="Dibatalkan">Dibatalkan</option>
+              <option value="Diarsipkan">Diarsipkan</option>
+            </select>
+            <label class="flex items-center gap-1.5 px-2"><input type="checkbox" id="ordIncludeArchived"> Arsip</label>
+            <button type="button" onclick="applyOrderFilters(1)" class="bg-[#0A0A0A] text-white px-3 py-1.5 text-[11px] font-semibold uppercase">FILTER</button>
+            <button type="button" onclick="exportOrdersCsv()" class="owner-only-el border border-[#0A0A0A] px-3 py-1.5 text-[11px] font-semibold uppercase">CSV</button>
+          </div>
+        </div>
+        <div id="adminOrdersList" class="space-y-3"></div>
+        <div id="ordersPagination" class="flex justify-center items-center gap-3 text-xs pt-2"></div>
+      </div>
+
+      <div id="adminTabMembers" class="hidden bg-white border border-[#E5E5E5] p-5">
+        <h3 class="font-display text-sm font-bold uppercase mb-4">DAFTAR AKUN PELANGGAN</h3>
+        <div id="adminMemberList" class="space-y-2.5 max-h-[600px] overflow-y-auto"></div>
+      </div>
+
+      <div id="adminTabAudit" class="hidden bg-white border border-[#E5E5E5] p-5">
+        <h3 class="font-display text-sm font-bold uppercase mb-4">AUDIT LOG (20 TERAKHIR)</h3>
+        <div id="adminAuditList" class="space-y-2 text-xs font-mono-num"></div>
+      </div>
+
+      <div id="adminTabSettings" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 bg-white border border-[#E5E5E5] p-5">
+          <h3 class="font-display text-sm font-bold uppercase mb-4">PENGATURAN TOKO &amp; KEBIJAKAN</h3>
+          <form id="settingsForm" onsubmit="handleSaveSettings(event)" class="space-y-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="setStoreName" placeholder="Nama Toko" class="border border-[#D4D4D4] px-3 py-2">
+              <input type="text" id="setNavBrandName" placeholder="Nama Navbar" class="border border-[#D4D4D4] px-3 py-2">
+              <input type="text" id="setWaAdmin" placeholder="WA Admin (628xxx)" class="border border-[#D4D4D4] px-3 py-2 font-mono-num">
+              <input type="text" id="setCsPhone" placeholder="No. CS" class="border border-[#D4D4D4] px-3 py-2 font-mono-num">
+              <input type="email" id="setOwnerEmail" placeholder="Email Owner" class="border border-[#D4D4D4] px-3 py-2">
+              <input type="text" id="setActiveCouriers" placeholder="Kurir (jne:jnt:anteraja:wahana)" class="border border-[#D4D4D4] px-3 py-2 font-mono-num">
+              <select id="setAllowInstant" class="border border-[#D4D4D4] px-3 py-2 bg-white"><option value="false">Instant Fallback NONAKTIF</option><option value="true">Instant Fallback AKTIF</option></select>
+              <input type="number" id="setLowStock" min="0" placeholder="Ambang Stok Menipis" class="border border-[#D4D4D4] px-3 py-2 font-mono-num">
+              <select id="setCheckoutEnabled" class="border border-[#D4D4D4] px-3 py-2 bg-white"><option value="true">Checkout AKTIF</option><option value="false">Checkout TUTUP</option></select>
+              <select id="setUsdAutoMode" class="border border-[#D4D4D4] px-3 py-2 bg-white"><option value="auto">Kurs AUTO</option><option value="manual">Kurs MANUAL</option></select>
+              <input type="number" id="setUsdSpread" min="0" max="15" step="0.5" placeholder="Spread %" class="border border-[#D4D4D4] px-3 py-2 font-mono-num">
+              <input type="number" id="setUsdRate" min="10000" max="30000" placeholder="Kurs Cadangan" class="border border-[#D4D4D4] px-3 py-2 font-mono-num">
+              <input type="text" id="setTurnstileSiteKey" placeholder="Turnstile Site Key (opsional)" class="border border-[#D4D4D4] px-3 py-2 font-mono-num">
+            </div>
+            <div class="flex gap-2 items-center">
+              <input type="url" id="setHeroPoster" placeholder="URL Background Home" class="flex-1 border border-[#D4D4D4] px-3 py-2">
+              <label class="border border-[#0A0A0A] px-3 py-2 text-[11px] font-semibold uppercase cursor-pointer">UPLOAD<input type="file" id="heroPosterFileInput" accept="image/png,image/jpeg" onchange="handleHeroPosterUpload(event)" class="hidden"></label>
+            </div>
+            <p id="heroUploadStatus" class="text-[11px] text-[#595959]"></p>
+            <input type="url" id="setHeroVideo" placeholder="URL Video Hero (MP4)" class="w-full border border-[#D4D4D4] px-3 py-2">
+            <input type="text" id="setAnnouncement" placeholder="Teks Bar Pengumuman" class="w-full border border-[#D4D4D4] px-3 py-2">
+            <input type="text" id="setHeroSubtitle" placeholder="Subjudul Hero" class="w-full border border-[#D4D4D4] px-3 py-2">
+            <input type="text" id="setBankBca" placeholder="Rekening Bank" class="w-full border border-[#D4D4D4] px-3 py-2">
+            <input type="text" id="setEwallet" placeholder="E-Wallet" class="w-full border border-[#D4D4D4] px-3 py-2">
+            <textarea id="setQrisRaw" rows="2" placeholder="QRIS Raw String" class="w-full border border-[#D4D4D4] px-3 py-2 font-mono-num"></textarea>
+            <textarea id="setPolicyTerms" rows="2" placeholder="Syarat & Ketentuan" class="w-full border border-[#D4D4D4] px-3 py-2"></textarea>
+            <textarea id="setPolicyReturn" rows="2" placeholder="Kebijakan Retur" class="w-full border border-[#D4D4D4] px-3 py-2"></textarea>
+            <textarea id="setPolicyShipping" rows="2" placeholder="Kebijakan Pengiriman" class="w-full border border-[#D4D4D4] px-3 py-2"></textarea>
+            <textarea id="setPolicyAbout" rows="2" placeholder="Tentang & Kontak" class="w-full border border-[#D4D4D4] px-3 py-2"></textarea>
+            <textarea id="setPolicyFaq" rows="2" placeholder="FAQ" class="w-full border border-[#D4D4D4] px-3 py-2"></textarea>
+            <textarea id="setPolicyPrivacyExtra" rows="2" placeholder="Detail Pengendali Data UU PDP" class="w-full border border-[#D4D4D4] px-3 py-2"></textarea>
+            <div class="flex gap-2">
+              <button type="submit" id="btnSaveSettings" class="bg-[#0A0A0A] text-white px-6 py-2.5 text-[11px] font-semibold uppercase">SIMPAN PENGATURAN</button>
+              <button type="button" onclick="handleSyncExchangeRate()" id="btnSyncFx" class="border border-[#0A0A0A] px-4 py-2.5 text-[11px] font-semibold uppercase">SYNC KURS</button>
+            </div>
+          </form>
+        </div>
+        <div class="lg:col-span-4 space-y-5 text-xs">
+          <div class="bg-white border border-[#E5E5E5] p-5 space-y-2">
+            <h3 class="font-display text-sm font-bold uppercase">API KEY KOMERCE</h3>
+            <p class="text-[11px] font-mono-num text-[#595959]">Aktif: <strong id="maskedKeyDisplay">-</strong></p>
+            <form onsubmit="handleUpdateApiKey(event)" class="space-y-2">
+              <div class="relative flex items-center">
+                <input type="password" id="newApiKeyInput" required placeholder="API Key baru" class="w-full border border-[#D4D4D4] px-3 py-2 pr-14">
+                <button type="button" onclick="togglePasswordVisibility('newApiKeyInput', this)" class="absolute right-2.5 text-[11px] font-semibold text-[#595959]">SHOW</button>
+              </div>
+              <button type="submit" id="btnSaveApiKey" class="w-full border border-[#0A0A0A] py-2 text-[11px] font-semibold uppercase">PERBARUI</button>
+            </form>
+          </div>
+          <div class="bg-white border border-[#E5E5E5] p-5 space-y-2">
+            <h3 class="font-display text-sm font-bold uppercase">GANTI PIN OWNER (MIN 12)</h3>
+            <form id="changePinForm" onsubmit="handleChangePin(event)" class="space-y-2">
+              <div class="relative flex items-center"><input type="password" id="oldPinInput" required placeholder="PIN lama" class="w-full border border-[#D4D4D4] px-3 py-2 pr-14"><button type="button" onclick="togglePasswordVisibility('oldPinInput', this)" class="absolute right-2.5 text-[11px] font-semibold text-[#595959]">SHOW</button></div>
+              <div class="relative flex items-center"><input type="password" id="newPinInput" required minlength="12" placeholder="PIN baru (min 12)" class="w-full border border-[#D4D4D4] px-3 py-2 pr-14"><button type="button" onclick="togglePasswordVisibility('newPinInput', this)" class="absolute right-2.5 text-[11px] font-semibold text-[#595959]">SHOW</button></div>
+              <div class="relative flex items-center"><input type="password" id="confirmPinInput" required minlength="12" placeholder="Ulangi PIN baru" class="w-full border border-[#D4D4D4] px-3 py-2 pr-14"><button type="button" onclick="togglePasswordVisibility('confirmPinInput', this)" class="absolute right-2.5 text-[11px] font-semibold text-[#595959]">SHOW</button></div>
+              <button type="submit" id="btnChangePin" class="w-full border border-[#0A0A0A] py-2 text-[11px] font-semibold uppercase">PERBARUI PIN</button>
+            </form>
+          </div>
+          <div class="bg-white border border-[#E5E5E5] p-5 space-y-2">
+            <h3 class="font-display text-sm font-bold uppercase">AKSES STAFF (<span id="staffStatusDisplay">Nonaktif</span>)</h3>
+            <form id="staffPinForm" onsubmit="handleSetStaffPin(event)" class="space-y-2">
+              <div class="relative flex items-center"><input type="password" id="staffPinInput" placeholder="PIN Staff (kosong=nonaktif)" class="w-full border border-[#D4D4D4] px-3 py-2 pr-14"><button type="button" onclick="togglePasswordVisibility('staffPinInput', this)" class="absolute right-2.5 text-[11px] font-semibold text-[#595959]">SHOW</button></div>
+              <button type="submit" id="btnSaveStaffPin" class="w-full border border-[#0A0A0A] py-2 text-[11px] font-semibold uppercase">SIMPAN STAFF</button>
+            </form>
+          </div>
+          <div class="bg-white border border-[#E5E5E5] p-5 space-y-2">
+            <h3 class="font-display text-sm font-bold uppercase">PANDUAN UKURAN</h3>
+            <select id="sgCategorySelect" onchange="renderAdminSizeGuideRows()" class="w-full border border-[#D4D4D4] px-2 py-2 bg-white"></select>
+            <table class="w-full text-[11px] font-mono-num"><tbody id="sgEditorTbody"></tbody></table>
+            <div class="flex gap-2">
+              <button type="button" onclick="addAdminSizeGuideRow()" class="flex-1 border border-[#0A0A0A] py-1.5 text-[11px] font-semibold">+ BARIS</button>
+              <button type="button" onclick="handleSaveSizeGuides()" id="btnSaveSizeGuides" class="flex-1 bg-[#0A0A0A] text-white py-1.5 text-[11px] font-semibold">SIMPAN</button>
+            </div>
+          </div>
+          <div class="bg-white border border-[#E5E5E5] p-5 space-y-2">
+            <h3 class="font-display text-sm font-bold uppercase">BACKUP &amp; DATA UJI</h3>
+            <button type="button" onclick="handleExportBackup()" id="btnExportBackup" class="w-full bg-[#0A0A0A] text-white py-2 text-[11px] font-semibold uppercase">BACKUP JSON KE DRIVE</button>
+            <button type="button" onclick="handleCleanTestData()" class="w-full border border-red-600 text-red-700 py-2 text-[11px] font-semibold uppercase">CEK / BERSIHKAN DATA UJI</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="productModal" role="dialog" aria-modal="true" aria-label="Detail produk" onclick="if(event.target===this) closeProductModal()" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white max-w-4xl w-full max-h-[92vh] overflow-y-auto grid grid-cols-1 md:grid-cols-2 relative border border-[#E5E5E5]">
+      <button onclick="closeProductModal()" aria-label="Tutup detail produk" class="absolute top-3 right-3 z-20 bg-white/95 w-9 h-9 border border-[#E5E5E5]">✕</button>
+      <div class="bg-[#F4F4F4] flex flex-col">
+        <div class="relative flex-1 min-h-[320px]">
+          <div id="modalGalleryTrack" onscroll="onModalGalleryScroll()" class="gallery-snap flex overflow-x-auto hide-scrollbar w-full h-full"></div>
+          <span id="galleryCounterBadge" class="hidden absolute bottom-3 right-3 bg-[#0A0A0A]/80 text-white font-mono-num text-[11px] px-2 py-0.5">1/1</span>
+        </div>
+        <div id="modalGalleryThumbs" class="hidden bg-white border-t border-[#E5E5E5] p-2 flex gap-2 overflow-x-auto"></div>
+      </div>
+      <div class="p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-center">
+            <span id="modalCategory" class="text-[11px] font-semibold uppercase text-[#595959]"></span>
+            <button type="button" onclick="shareActiveProduct()" class="text-[11px] underline uppercase font-semibold">BAGIKAN</button>
+          </div>
+          <h2 id="modalTitle" class="font-display text-2xl font-bold uppercase mt-1 mb-2"></h2>
+          <p id="modalPrice" class="font-mono-num text-base font-semibold mb-3"></p>
+          <p id="modalDesc" class="text-xs text-[#595959] leading-relaxed mb-5"></p>
+          <div class="mb-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-[11px] font-semibold uppercase">VARIAN</span>
+              <button type="button" id="sizeGuideToggleBtn" onclick="toggleSizeGuidePanel()" class="hidden text-[11px] underline uppercase">Panduan Ukuran</button>
+            </div>
+            <div id="modalVariants" class="flex flex-wrap gap-2"></div>
+            <div id="sizeGuidePanel" class="hidden mt-3 border border-[#0A0A0A] bg-[#FAFAFA] p-3 text-[11px]">
+              <table class="w-full text-left font-mono-num"><thead><tr><th>SIZE</th><th>DADA</th><th>PANJANG</th><th>LENGAN</th></tr></thead><tbody id="sizeGuideTableBody"></tbody></table>
+            </div>
+          </div>
+          <div class="mb-4 flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase">QTY</span>
+            <div class="flex items-center border border-[#D4D4D4]">
+              <button type="button" onclick="adjustModalQty(-1)" aria-label="Kurangi jumlah" class="w-8 h-8">-</button>
+              <span id="modalQtyDisplay" class="w-10 text-center font-mono-num text-xs font-semibold">1</span>
+              <button type="button" onclick="adjustModalQty(1)" aria-label="Tambah jumlah" class="w-8 h-8">+</button>
+            </div>
+          </div>
+          <input type="text" id="modalNote" maxlength="120" placeholder="Catatan opsional" class="w-full border border-[#D4D4D4] px-3 py-2 text-xs mb-4">
+        </div>
+        <div>
+          <div id="modalStock" class="text-[11px] text-[#595959] font-mono-num mb-2"></div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="modalAddBtn" onclick="addToCartFromModal(false)" class="border border-[#0A0A0A] py-3 text-[11px] font-semibold uppercase disabled:opacity-40">ADD TO BAG</button>
+            <button id="modalBuyNowBtn" onclick="addToCartFromModal(true)" class="bg-[#0A0A0A] text-white py-3 text-[11px] font-semibold uppercase disabled:opacity-40">BUY NOW</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cartDrawer" role="dialog" aria-modal="true" aria-label="Keranjang belanja" onclick="if(event.target===this) toggleCart(false)" class="hidden fixed inset-0 z-50 bg-black/50 flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col">
+      <div class="p-5 border-b border-[#E5E5E5] flex justify-between items-center">
+        <h3 class="font-display text-sm font-bold uppercase tracking-[0.2em]">SHOPPING BAG</h3>
+        <button onclick="toggleCart(false)" aria-label="Tutup keranjang" class="w-8 h-8">✕</button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div class="p-5 border-t border-[#E5E5E5] bg-[#FAFAFA]">
+        <div class="flex justify-between mb-3 text-xs font-semibold"><span>SUBTOTAL</span><span id="cartTotal" class="font-mono-num">IDR 0</span></div>
+        <button id="checkoutTriggerBtn" onclick="openCheckoutModal(false)" class="w-full bg-[#0A0A0A] text-white py-3 text-[11px] font-semibold uppercase tracking-[0.18em] disabled:opacity-40">CHECKOUT</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout pesanan" onclick="if(event.target===this) closeCheckoutModal()" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white max-w-xl w-full max-h-[92vh] overflow-y-auto p-6 relative border border-[#E5E5E5]">
+      <button onclick="closeCheckoutModal()" aria-label="Tutup checkout" class="absolute top-4 right-4 w-8 h-8">✕</button>
+      <div id="checkoutFormContainer">
+        <h3 class="font-display text-xl font-bold uppercase tracking-[0.14em] mb-4">CHECKOUT</h3>
+        <div class="grid grid-cols-4 gap-1 mb-5 text-[11px] font-mono-num text-center uppercase">
+          <div class="bg-[#0A0A0A] text-white py-1">1. Data</div>
+          <div class="bg-[#0A0A0A] text-white py-1">2. Bayar</div>
+          <div class="bg-[#0A0A0A] text-white py-1">3. Kirim</div>
+          <div class="bg-[#0A0A0A] text-white py-1">4. Konfirm</div>
+        </div>
+        <div id="checkoutClosedBanner" class="hidden mb-4 border border-red-600 bg-red-50 text-red-900 p-3 text-xs">Checkout sedang ditutup sementara.</div>
+        <form id="checkoutForm" onsubmit="handleCheckout(event)" class="space-y-4 text-xs">
+          <div class="hidden" aria-hidden="true"><input type="text" id="hpWebsite" tabindex="-1" autocomplete="off"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" id="custName" required maxlength="100" placeholder="Nama Lengkap *" class="border border-[#D4D4D4] px-3 py-2">
+            <input type="tel" id="custWa" required maxlength="25" placeholder="No. WhatsApp *" class="border border-[#D4D4D4] px-3 py-2">
+          </div>
+          <input type="email" id="custEmail" maxlength="120" placeholder="Email untuk E-Invoice & Resi" class="w-full border border-[#D4D4D4] px-3 py-2">
+          <div id="paymentMethodsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          <select id="shippingCountrySelect" onchange="onShippingCountryChange()" class="w-full border border-[#D4D4D4] px-3 py-2 bg-white">
+            <option value="ID">Indonesia</option>
+            <option value="MY">Malaysia (Konfirmasi WA)</option>
+            <option value="SG">Singapore (Konfirmasi WA)</option>
+          </select>
+          <div id="intlPaymentNotice" class="hidden bg-amber-50 border border-amber-400 text-amber-950 p-3 text-[11px]">
+            Pembayaran internasional (MY/SG) dikonfirmasi manual via WhatsApp. Estimasi USD hanya referensi, bukan tagihan otomatis.
+          </div>
+          <div id="intlShippingFields" class="hidden grid grid-cols-2 gap-2">
+            <input type="text" id="intlCityInput" maxlength="80" placeholder="City / State *" class="border border-[#D4D4D4] px-3 py-2">
+            <input type="text" id="intlPostalInput" maxlength="20" placeholder="Postal Code *" class="border border-[#D4D4D4] px-3 py-2 font-mono-num">
+          </div>
+          <div id="domesticSearchWrap" class="space-y-2">
+            <div class="flex gap-2">
+              <input type="text" id="destSearchInput" placeholder="Cari kecamatan/kode pos tujuan" class="flex-1 border border-[#D4D4D4] px-3 py-2">
+              <button type="button" onclick="searchDestinationCheckout()" id="btnDestSearch" class="border border-[#0A0A0A] px-4 py-2 text-[11px] font-semibold uppercase">CARI</button>
+            </div>
+            <div id="destSearchResults" class="hidden border border-[#0A0A0A] bg-white max-h-40 overflow-y-auto divide-y"></div>
+            <div id="selectedDestBadge" class="hidden bg-[#FAFAFA] border border-[#0A0A0A] px-3 py-2 flex justify-between"><span id="selectedDestText"></span><button type="button" onclick="clearSelectedDestination()" class="underline">UBAH</button></div>
+            <div id="shippingOptionsContainer" class="space-y-2 max-h-44 overflow-y-auto"></div>
+          </div>
+          <textarea id="custAddress" required rows="2" maxlength="250" placeholder="Detail alamat lengkap *" class="w-full border border-[#D4D4D4] px-3 py-2"></textarea>
+          <input type="text" id="custNote" maxlength="200" placeholder="Catatan pesanan (opsional)" class="w-full border border-[#D4D4D4] px-3 py-2">
+          <div class="flex gap-2">
+            <input type="text" id="promoInput" placeholder="KODE PROMO" class="flex-1 border border-[#D4D4D4] px-3 py-2 uppercase font-mono-num">
+            <button type="button" onclick="applyPromo()" class="border border-[#0A0A0A] px-4 py-2 text-[11px] font-semibold uppercase">APPLY</button>
+          </div>
+          <p id="promoFeedback" class="hidden text-[11px]"></p>
+          <div class="bg-[#FAFAFA] border border-[#E5E5E5] p-3">
+            <div class="flex justify-between mb-1"><span class="text-[11px] font-semibold uppercase">VERIFIKASI</span><button type="button" onclick="loadCaptcha('checkout')" class="text-[11px] underline">Refresh</button></div>
+            <div id="checkoutTurnstileSlot"></div>
+            <div id="checkoutMathWrap" class="flex items-center gap-2"><span id="captchaQuestion" class="font-mono-num font-semibold bg-white border border-[#D4D4D4] px-3 py-1.5">...</span><input type="number" id="captchaAnswer" placeholder="Jawaban" class="w-24 border border-[#D4D4D4] px-2 py-1.5 font-mono-num"></div>
+          </div>
+          <label class="flex items-start gap-2 text-[11px] text-[#595959]"><input type="checkbox" id="checkoutPrivacyConsent" required class="mt-0.5 accent-[#0A0A0A]"> <span>Saya setuju dengan <button type="button" onclick="openPrivacyModal()" class="underline text-[#0A0A0A]">Kebijakan Privasi (UU PDP)</button>.</span></label>
+          <div class="bg-[#FAFAFA] border border-[#E5E5E5] p-3 space-y-1">
+            <div class="flex justify-between"><span>Subtotal</span><span id="summarySubtotal" class="font-mono-num">IDR 0</span></div>
+            <div id="summaryDiscountRow" class="hidden flex justify-between text-emerald-700"><span id="summaryDiscountLabel">Promo</span><span id="summaryDiscountVal" class="font-mono-num">-IDR 0</span></div>
+            <div class="flex justify-between"><span id="summaryShippingLabel">Ongkir</span><span id="summaryShippingVal" class="font-mono-num">Pilih kurir</span></div>
+            <div class="flex justify-between font-bold text-sm border-t pt-2"><span>TOTAL</span><span id="checkoutTotalDisplay" class="font-mono-num">IDR 0</span></div>
+            <p id="checkoutCurrencyNote" class="hidden text-[11px] text-[#595959] text-right font-mono-num"></p>
+          </div>
+          <button type="submit" id="submitOrderBtn" class="w-full bg-[#0A0A0A] text-white py-3 text-[11px] font-semibold uppercase tracking-[0.2em]">PLACE ORDER NOW</button>
+        </form>
+      </div>
+      <div id="checkoutSuccessContainer" class="hidden text-center space-y-3 text-xs">
+        <div class="bg-[#0A0A0A] text-white inline-block px-3 py-1 text-[11px] uppercase">ORDER RECORDED</div>
+        <h3 id="successPayTitle" class="font-display text-xl font-bold uppercase"></h3>
+        <p>Order ID: <strong id="successOrderId" class="font-mono-num select-all"></strong></p>
+        <p id="successShippingInfo" class="text-[#595959]"></p>
+        <p id="successDeadlineText" class="bg-amber-50 border border-amber-400 text-amber-950 p-2 font-mono-num text-[11px]"></p>
+        <p id="successStockWarning" class="hidden bg-amber-50 border border-amber-400 text-amber-950 p-2 text-[11px]"></p>
+        <div class="bg-[#FAFAFA] border border-[#E5E5E5] p-5 flex flex-col items-center gap-2">
+          <div id="qrisTotalDisplay" class="font-mono-num text-2xl font-bold">IDR 0</div>
+          <button type="button" onclick="copyTextValue(String(lastOrderNominal), 'Nominal disalin')" class="border border-[#0A0A0A] px-3 py-1 text-[11px] font-semibold uppercase">SALIN NOMINAL</button>
+          <div id="qrisBox" class="bg-white p-2 border border-[#E5E5E5]"></div>
+          <p id="qrisModeHint" class="text-[#595959] text-[11px]"></p>
+          <button type="button" id="copyAccountBtn" onclick="copyTextValue(lastPayAccount, 'No. rekening disalin')" class="hidden border border-[#0A0A0A] px-3 py-1 text-[11px] font-semibold uppercase">SALIN NO. REKENING</button>
+        </div>
+        <a id="waConfirmLink" href="#" target="_blank" rel="noopener noreferrer" class="block w-full bg-[#0A0A0A] text-white py-3 text-[11px] font-semibold uppercase">CONFIRM VIA WHATSAPP</a>
+        <button onclick="closeCheckoutModal()" class="underline text-[#595959]">KEMBALI KE TOKO</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="accountModal" role="dialog" aria-modal="true" aria-label="Akun pelanggan" onclick="if(event.target===this) closeAccountModal()" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white max-w-md w-full max-h-[90vh] overflow-y-auto p-6 relative border border-[#E5E5E5]">
+      <button onclick="closeAccountModal()" aria-label="Tutup modal akun" class="absolute top-4 right-4 w-8 h-8">✕</button>
+      <div id="accountLoggedInBox" class="hidden space-y-4 text-xs">
+        <h3 id="accUserNameDisplay" class="font-display text-2xl font-bold uppercase">-</h3>
+        <div class="bg-[#FAFAFA] border border-[#E5E5E5] p-3 font-mono-num space-y-1">
+          <div>ID: <strong id="accUserIdDisplay">-</strong></div>
+          <div>Email: <strong id="accUserEmailDisplay">-</strong></div>
+          <div>WA: <strong id="accUserWaDisplay">-</strong></div>
+        </div>
+        <div>
+          <div class="text-[11px] font-semibold uppercase text-[#595959] mb-2">RIWAYAT PESANAN SAYA</div>
+          <div id="customerOrdersBox" class="max-h-48 overflow-y-auto space-y-2 border border-[#E5E5E5] bg-[#FAFAFA] p-2"></div>
+        </div>
+        <button type="button" onclick="handleLogoutCustomer()" class="w-full border border-[#0A0A0A] py-2.5 text-[11px] font-semibold uppercase">LOGOUT</button>
+      </div>
+      <div id="accountAuthBox" class="text-xs">
+        <div class="flex border-b border-[#E5E5E5] mb-4 text-[11px] font-semibold uppercase">
+          <button type="button" id="accTabLogin" onclick="switchAccountTab('login')" class="flex-1 pb-2 border-b-2 border-[#0A0A0A]">LOGIN</button>
+          <button type="button" id="accTabRegister" onclick="switchAccountTab('register')" class="flex-1 pb-2 border-b-2 border-transparent text-[#595959]">REGISTER</button>
+        </div>
+        <form id="customerLoginForm" onsubmit="handleCustomerLogin(event)" class="space-y-3">
+          <input type="email" id="loginEmail" required placeholder="Email *" class="w-full border border-[#D4D4D4] px-3 py-2">
+          <div class="relative flex items-center"><input type="password" id="loginPassword" required placeholder="Password *" class="w-full border border-[#D4D4D4] px-3 py-2 pr-14"><button type="button" onclick="togglePasswordVisibility('loginPassword', this)" class="absolute right-2.5 text-[11px] font-semibold text-[#595959]">SHOW</button></div>
+          <button type="submit" id="btnCustomerLogin" class="w-full bg-[#0A0A0A] text-white py-3 text-[11px] font-semibold uppercase">LOGIN</button>
+          <div class="text-center"><button type="button" onclick="toggleResetPasswordBox(true)" class="text-[11px] underline text-[#595959]">Lupa Password / Reset OTP</button></div>
+        </form>
+        <div id="resetPasswordBox" class="hidden mt-4 border-t border-[#E5E5E5] pt-4 space-y-2">
+          <div class="flex justify-between text-[11px] font-semibold"><span>RESET PASSWORD OTP</span><button type="button" onclick="toggleResetPasswordBox(false)" class="underline">Tutup</button></div>
+          <div class="flex gap-2">
+            <input type="email" id="rstEmailInput" placeholder="Email terdaftar" class="flex-1 border border-[#D4D4D4] px-3 py-2">
+            <button type="button" onclick="handleRequestResetOtp()" id="btnSendResetOtp" class="border border-[#0A0A0A] px-3 py-2 text-[11px] font-semibold">KIRIM</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="rstOtpInput" maxlength="6" placeholder="OTP 6 digit" class="border border-[#D4D4D4] px-2 py-2 font-mono-num">
+            <input type="password" id="rstNewPwInput" minlength="8" placeholder="Password baru" class="border border-[#D4D4D4] px-2 py-2">
+          </div>
+          <button type="button" onclick="handleConfirmResetPassword()" id="btnConfirmResetPw" class="w-full border border-[#0A0A0A] py-2 text-[11px] font-semibold uppercase">SIMPAN PASSWORD BARU</button>
+        </div>
+        <form id="customerRegisterForm" onsubmit="handleCustomerRegister(event)" class="hidden space-y-3">
+          <div class="hidden" aria-hidden="true"><input type="text" id="regHpWebsite" tabindex="-1" autocomplete="off"></div>
+          <input type="text" id="regName" required maxlength="100" placeholder="Nama Lengkap *" class="w-full border border-[#D4D4D4] px-3 py-2">
+          <div class="flex gap-2">
+            <input type="email" id="regEmail" required maxlength="120" placeholder="Email *" class="flex-1 border border-[#D4D4D4] px-3 py-2">
+            <button type="button" onclick="handleRequestRegOtp()" id="btnSendRegOtp" class="border border-[#0A0A0A] px-3 py-2 text-[11px] font-semibold uppercase">KIRIM KODE</button>
+          </div>
+          <input type="text" id="regOtpInput" required maxlength="6" placeholder="Kode OTP 6 digit dari email *" class="w-full border border-[#D4D4D4] px-3 py-2 font-mono-num">
+          <input type="tel" id="regWa" required maxlength="25" placeholder="No. WhatsApp *" class="w-full border border-[#D4D4D4] px-3 py-2">
+          <div class="relative flex items-center"><input type="password" id="regPassword" required minlength="8" placeholder="Password (min 8 huruf+angka) *" class="w-full border border-[#D4D4D4] px-3 py-2 pr-14"><button type="button" onclick="togglePasswordVisibility('regPassword', this)" class="absolute right-2.5 text-[11px] font-semibold text-[#595959]">SHOW</button></div>
+          <div class="bg-[#FAFAFA] border border-[#E5E5E5] p-3">
+            <div class="flex justify-between mb-1"><span class="text-[11px] font-semibold">VERIFIKASI</span><button type="button" onclick="loadCaptcha('account')" class="text-[11px] underline">Refresh</button></div>
+            <div id="accountTurnstileSlot"></div>
+            <div id="accountMathWrap" class="flex items-center gap-2"><span id="accCaptchaQuestion" class="font-mono-num bg-white border border-[#D4D4D4] px-3 py-1">...</span><input type="number" id="accCaptchaAnswer" placeholder="Jawaban" class="w-24 border border-[#D4D4D4] px-2 py-1 font-mono-num"></div>
+          </div>
+          <label class="flex items-start gap-2 text-[11px] text-[#595959]"><input type="checkbox" id="regPrivacyConsent" required class="mt-0.5 accent-[#0A0A0A]"> <span>Saya menyetujui <button type="button" onclick="openPrivacyModal()" class="underline text-[#0A0A0A]">Kebijakan Privasi (UU PDP)</button>.</span></label>
+          <button type="submit" id="btnCustomerRegister" class="w-full bg-[#0A0A0A] text-white py-3 text-[11px] font-semibold uppercase">CREATE ACCOUNT</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="regionModal" role="dialog" aria-modal="true" aria-label="Pilih negara dan mata uang" onclick="if(event.target===this) closeRegionModal()" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white max-w-md w-full p-6 relative border border-[#E5E5E5]">
+      <button onclick="closeRegionModal()" aria-label="Tutup pilihan wilayah" class="absolute top-4 right-4 w-8 h-8">✕</button>
+      <h3 class="font-display text-lg font-bold uppercase mb-3">SELECT COUNTRY / REGION</h3>
+      <div id="regionOptionsList" class="space-y-2 max-h-64 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <div id="policyModal" role="dialog" aria-modal="true" aria-label="Informasi kebijakan toko" onclick="if(event.target===this) closePolicyModal()" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 relative border border-[#E5E5E5]">
+      <button onclick="closePolicyModal()" aria-label="Tutup kebijakan" class="absolute top-4 right-4 w-8 h-8">✕</button>
+      <h3 id="policyModalTitle" class="font-display text-lg font-bold uppercase mb-3">KEBIJAKAN</h3>
+      <div id="policyModalBody" class="text-xs text-[#333] leading-relaxed whitespace-pre-wrap"></div>
+    </div>
+  </div>
+
+  <div id="privacyModal" role="dialog" aria-modal="true" aria-label="Kebijakan privasi UU PDP" onclick="if(event.target===this) closePrivacyModal()" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 relative border border-[#E5E5E5] text-xs space-y-3">
+      <button onclick="closePrivacyModal()" aria-label="Tutup kebijakan privasi" class="absolute top-4 right-4 w-8 h-8">✕</button>
+      <h3 class="font-display text-lg font-bold uppercase">KEBIJAKAN PRIVASI (UU PDP)</h3>
+      <p id="privacyControllerText" class="bg-[#FAFAFA] border border-[#E5E5E5] p-3"></p>
+      <p><strong>Data Dikumpulkan:</strong> Nama, email, nomor WhatsApp, dan alamat pengiriman untuk pemrosesan pesanan, pengiriman resi, serta autentikasi akun.</p>
+      <p><strong>Pihak Ketiga Penerima:</strong> Ekspedisi pengiriman (JNE/J&amp;T/AnterAja/Wahana), layanan hitung ongkir Komerce, dan infrastruktur Google Workspace.</p>
+      <p><strong>Masa Retensi &amp; Hak Subjek Data:</strong> Data disimpan selama akun aktif atau kewajiban pembukuan berlaku. Anda berhak meminta koreksi/penghapusan data di bawah ini.</p>
+      <form id="pdpForm" onsubmit="handlePdpRequest(event)" class="border-t pt-3 space-y-2.5">
+        <div class="hidden" aria-hidden="true"><input type="text" id="pdpHpWebsite" tabindex="-1" autocomplete="off"></div>
+        <select id="pdpActionType" class="w-full border border-[#D4D4D4] px-3 py-2 bg-white"><option value="CORRECT">Koreksi Data</option><option value="DELETE">Penghapusan Data</option></select>
+        <input type="tel" id="pdpWaInput" required maxlength="25" placeholder="No. WA terdaftar *" class="w-full border border-[#D4D4D4] px-3 py-2">
+        <textarea id="pdpDetailInput" required rows="2" maxlength="300" placeholder="Detail permintaan *" class="w-full border border-[#D4D4D4] px-3 py-2"></textarea>
+        <div class="bg-[#FAFAFA] border border-[#E5E5E5] p-2.5">
+          <div id="pdpTurnstileSlot"></div>
+          <div id="pdpMathWrap" class="flex items-center gap-2"><span id="pdpCaptchaQuestion" class="font-mono-num bg-white border border-[#D4D4D4] px-2 py-1">...</span><input type="number" id="pdpCaptchaAnswer" placeholder="Jawaban" class="w-24 border border-[#D4D4D4] px-2 py-1 font-mono-num"></div>
+        </div>
+        <button type="submit" id="btnSubmitPdp" class="w-full bg-[#0A0A0A] text-white py-2.5 text-[11px] font-semibold uppercase">KIRIM PERMINTAAN UU PDP</button>
+        <div id="pdpResultBox" class="hidden p-2.5 bg-[#FAFAFA] border border-[#0A0A0A]"></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="trackModal" role="dialog" aria-modal="true" aria-label="Lacak pesanan" onclick="if(event.target===this) closeTrackModal()" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white max-w-md w-full p-6 relative border border-[#E5E5E5] text-xs space-y-3">
+      <button onclick="closeTrackModal()" aria-label="Tutup lacak pesanan" class="absolute top-4 right-4 w-8 h-8">✕</button>
+      <h3 class="font-display text-lg font-bold uppercase">TRACK ORDER</h3>
+      <input type="text" id="trackOrderIdInput" placeholder="ORDER ID (EX: ORD-261214-A7K9M2)" class="w-full border border-[#D4D4D4] px-3 py-2 uppercase font-mono-num">
+      <div class="flex gap-2">
+        <input type="tel" id="trackWaLast4Input" maxlength="4" placeholder="4 DIGIT TERAKHIR WA" class="flex-1 border border-[#D4D4D4] px-3 py-2 font-mono-num">
+        <button onclick="handleTrackOrder()" id="trackBtn" class="bg-[#0A0A0A] text-white px-5 py-2 text-[11px] font-semibold uppercase">CEK</button>
+      </div>
+      <div id="trackResult" class="hidden border border-[#E5E5E5] bg-[#FAFAFA] p-3 space-y-1.5"></div>
+    </div>
+  </div>
+
+  <div id="adminLoginModal" role="dialog" aria-modal="true" aria-label="Login admin" onclick="if(event.target===this) closeAdminLoginModal()" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white max-w-xs w-full p-6 relative border border-[#E5E5E5] text-center">
+      <button onclick="closeAdminLoginModal()" aria-label="Tutup login admin" class="absolute top-3 right-3 w-8 h-8">✕</button>
+      <h3 class="font-display text-lg font-bold uppercase tracking-[0.18em] mb-4">ADMIN ACCESS</h3>
+      <div class="relative flex items-center mb-3">
+        <input type="password" id="adminPinInput" onkeydown="if(event.key==='Enter') loginAdmin()" placeholder="ENTER ADMIN PIN" class="w-full border border-[#D4D4D4] px-3 py-2 pr-14 text-center text-xs">
+        <button type="button" onclick="togglePasswordVisibility('adminPinInput', this)" class="absolute right-2.5 text-[11px] font-semibold text-[#595959]">SHOW</button>
+      </div>
+      <button onclick="loginAdmin()" id="adminLoginBtn" class="w-full bg-[#0A0A0A] text-white py-2.5 text-[11px] font-semibold uppercase">LOGIN</button>
+      <p id="adminPinError" class="hidden text-xs text-red-700 mt-2"></p>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-20 right-4 z-50 max-w-[calc(100vw-2rem)] bg-[#0A0A0A] text-white px-4 py-3 text-[11px] uppercase shadow-xl"></div>
+
+  <script type="application/json" id="serverInitialData"><?!= initialDataJson ?></script>
+  <script type="application/json" id="serverInitialError"><?!= initialError ?></script>
+  <script type="application/ld+json" id="productJsonLd">{}</script>
+
+  <script>
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = String(str == null ? '' : str);
+      return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function jsArg(v) { return escapeHtml(JSON.stringify(String(v == null ? '' : v))); }
+
+    function sanitizeUrl(url) {
+      const clean = String(url || '').trim().replace(/["'<>\s]/g, '');
+      return /^https?:\/\//i.test(clean) ? clean : '';
+    }
+
+    function storageGet_(key, legacyKey) {
+      try {
+        let val = localStorage.getItem(key);
+        if (val == null && legacyKey) {
+          const oldVal = localStorage.getItem(legacyKey);
+          if (oldVal != null) { localStorage.setItem(key, oldVal); val = oldVal; }
+        }
+        return val;
+      } catch (e) { return null; }
+    }
+
+    function storageSet_(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+    function storageDel_(key) { try { localStorage.removeItem(key); } catch (e) {} }
+
+    function getClientId() {
+      let id = storageGet_('nthrls_cid', 'santara_cid');
+      if (!id) { id = 'c_' + Math.random().toString(36).substring(2, 12) + Date.now().toString(36); storageSet_('nthrls_cid', id); }
+      return id;
+    }
+
+    function makeIdempotencyKey() { return 'ord_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 10); }
+
+    const REGIONS = [
+      { code: 'ID', name: 'Indonesia', currency: 'IDR', desc: 'Domestic • IDR' },
+      { code: 'MY', name: 'Malaysia', currency: 'USD', desc: 'International • USD Ref' },
+      { code: 'SG', name: 'Singapore', currency: 'USD', desc: 'International • USD Ref' },
+      { code: 'INTL', name: 'Global / Other', currency: 'USD', desc: 'International • USD Ref' }
+    ];
+    const APPAREL_CATEGORIES_UI = [
+      'Sablon Kaos', 'Kaos / T-Shirt', 'Kemeja', 'Jacket Distro', 'Hoodie',
+      'Sweater / Crewneck', 'Jaket Coach / Windbreaker', 'Jaket Denim',
+      'Bomber Jacket', 'Varsity Jacket', 'Polo Shirt', 'Long Sleeve', 'Jersey',
+      'Celana Panjang', 'Celana Pendek', 'Cargo Pants', 'Chino Pants',
+      'Denim / Jeans', 'Topi / Cap', 'Totebag / Tas', 'Aksesoris Apparel'
+    ];
+    const ALLOWED_STATUS_TRANSITIONS = {
+      'Pending': ['Diproses', 'Dibatalkan'], 'Diproses': ['Dikirim', 'Selesai', 'Done', 'Dibatalkan'],
+      'Dikirim': ['Selesai', 'Done'], 'Selesai': ['Done'], 'Done': [], 'Dibatalkan': [], 'Diarsipkan': []
+    };
+
+    let activeRegion = REGIONS[0];
+    let customerToken = '';
+    let customerUser = null;
+    let pendingCheckoutAfterLogin = null;
+    let storeConfig = { storeName: 'Nothing Rulles Origins', navBrandName: 'NTHRLS Origins', usdExchangeRate: 16300, checkoutEnabled: true, paymentMethods: [], policies: {}, defaultApparelSizeGuide: [] };
+    let allProducts = [];
+    let adminProductsCache = [];
+    let adminOrdersCache = [];
+    let currentTab = 'Home';
+    let cart = [];
+    let buyNowItems = null;
+    let selectedProduct = null;
+    let selectedVariantObj = null;
+    let modalGalleryUrls = [];
+    let modalQty = 1;
+    let selectedPaymentId = 'QRIS';
+    let activePromo = null;
+    let checkoutIdempotencyKey = '';
+    let selectedDestObj = null;
+    let lastDestSearchResults = [];
+    let shippingQuoteToken = '';
+    let shippingOptions = [];
+    let selectedShippingObj = null;
+    let adminSessionToken = null;
+    let adminRole = 'OWNER';
+    let adminProductImages = [];
+    let adminSizeGuidesMap = {};
+    let salesChartInstance = null;
+    let checkoutCaptchaToken = '';
+    let accountCaptchaToken = '';
+    let pdpCaptchaToken = '';
+    let turnstileTokens = { checkout: '', account: '', pdp: '' };
+    let turnstileLoaded = false;
+    let liveChatMessages = [];
+    let liveChatInitialized = false;
+    let lastOrderNominal = 0;
+    let lastPayAccount = '';
+    let countdownTimer = null;
+    let lastFocusedEl = null;
+    let activeOverlayStack = [];
+
+    function readServerJson_(id, fallback) {
+      try {
+        const el = document.getElementById(id);
+        if (!el) return fallback;
+        const v = JSON.parse(el.textContent);
+        return (v === null || v === undefined) ? fallback : v;
+      } catch (e) { return fallback; }
+    }
+    const SERVER_INITIAL_DATA = readServerJson_('serverInitialData', null);
+    const SERVER_INITIAL_ERROR = readServerJson_('serverInitialError', '');
+
+    function formatIDR(num) { return 'IDR ' + Number(num || 0).toLocaleString('id-ID'); }
+    function formatPrice(idr) {
+      const val = Number(idr || 0);
+      if (activeRegion && activeRegion.currency === 'USD') {
+        const rate = Math.max(1000, Number(storeConfig.usdExchangeRate) || 16300);
+        return 'USD $' + (val / rate).toFixed(2);
+      }
+      return formatIDR(val);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = String(msg || '');
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3500);
+    }
+
+    function friendlyClientError_(err) {
+      const m = String((err && err.message) || err || 'Terjadi kendala. Silakan coba lagi.');
+      if (/sesi akun|login kembali|login akun/i.test(m)) {
+        customerToken = ''; customerUser = null; storageDel_('nthrls_cust_token'); updateCustomerNavUI_();
+        openAccountModal('login');
+        return 'Sesi login berakhir. Silakan login kembali.';
+      }
+      return m.replace(/^Error:\s*/i, '');
+    }
+
+    function copyTextValue(val, label) {
+      if (!val) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => showToast(label || 'Disalin'));
+      } else {
+        showToast(val);
+      }
+    }
+
+    function focusModal_(id) {
+      lastFocusedEl = document.activeElement;
+      const el = document.getElementById(id);
+      if (!el) return;
+      const f = el.querySelector('button, [href], input:not([type="hidden"]), select, textarea');
+      if (f) setTimeout(() => f.focus(), 20);
+    }
+
+    function restoreFocus_() {
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        try { lastFocusedEl.focus(); } catch (e) {}
+      }
+      lastFocusedEl = null;
+    }
+
+    function pushNavState_(name) {
+      if (activeOverlayStack[activeOverlayStack.length - 1] === name) return;
+      activeOverlayStack.push(name);
+      document.body.style.overflow = activeOverlayStack.some(n => n !== 'adminPage' && n !== 'liveChat') ? 'hidden' : '';
+      focusModal_(name);
+    }
+
+    function removeNavState_(name) {
+      const idx = activeOverlayStack.lastIndexOf(name);
+      if (idx !== -1) activeOverlayStack.splice(idx, 1);
+      document.body.style.overflow = activeOverlayStack.some(n => n !== 'adminPage' && n !== 'liveChat') ? 'hidden' : '';
+      if (activeOverlayStack.length === 0) restoreFocus_();
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (activeOverlayStack.length === 0) return;
+      const top = activeOverlayStack[activeOverlayStack.length - 1];
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        const closeMap = {
+          productModal: closeProductModal, cartDrawer: () => toggleCart(false), checkoutModal: closeCheckoutModal,
+          accountModal: closeAccountModal, trackModal: closeTrackModal, regionModal: closeRegionModal,
+          privacyModal: closePrivacyModal, policyModal: closePolicyModal, adminLoginModal: closeAdminLoginModal,
+          mobileMenuDrawer: () => toggleMobileMenu(false), liveChat: () => toggleLiveChat(false), adminPage: exitAdminPage
+        };
+        if (closeMap[top]) closeMap[top]();
+        return;
+      }
+      if (e.key === 'Tab' && top !== 'adminPage') {
+        const modal = document.getElementById(top);
+        if (!modal) return;
+        const focusables = Array.from(modal.querySelectorAll('button:not([disabled]), [href], input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled])')).filter(el => el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    window.addEventListener('beforeunload', () => { liveChatMessages = []; });
+    window.addEventListener('hashchange', handleHashRoute_);
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const v = document.getElementById('heroVideo'); if (v) v.pause();
+      }
+      loadCartFromStorage();
+      if (SERVER_INITIAL_DATA) { initStore(SERVER_INITIAL_DATA); return; }
+      if (SERVER_INITIAL_ERROR) { showLoadError(SERVER_INITIAL_ERROR); return; }
+      google.script.run.withSuccessHandler(initStore).withFailureHandler(e => showLoadError(friendlyClientError_(e))).getStoreData();
+    });
+
+    function showLoadError(msg) {
+      document.getElementById('loadingState').classList.add('hidden');
+      const g = document.getElementById('productGrid');
+      g.className = 'bg-red-50 border border-red-200 text-red-700 p-6 text-xs text-center';
+      g.textContent = msg;
+      g.classList.remove('hidden');
+    }
+
+    function initStore(data) {
+      storeConfig = Object.assign(storeConfig, data || {});
+      allProducts = data.products || [];
+      if (storeConfig.paymentMethods.length && !storeConfig.paymentMethods.some(m => m.id === selectedPaymentId)) {
+        selectedPaymentId = storeConfig.paymentMethods[0].id;
+      }
+      document.getElementById('brandNameNav').textContent = storeConfig.navBrandName || 'NTHRLS Origins';
+      document.getElementById('brandNameHero').textContent = storeConfig.storeName;
+      document.getElementById('brandNameFooter').textContent = storeConfig.storeName;
+      document.getElementById('brandNameAdmin').textContent = storeConfig.storeName;
+      if (storeConfig.announcementText) document.getElementById('announcementBar').textContent = storeConfig.announcementText;
+      if (storeConfig.heroSubtitle) document.getElementById('heroSubtitleEl').textContent = storeConfig.heroSubtitle;
+      document.getElementById('footerCsPhone').textContent = 'CS: ' + storeConfig.customerServicePhone;
+
+      const phoneLink = document.getElementById('chatHeaderPhoneLink');
+      phoneLink.textContent = storeConfig.customerServicePhone;
+      phoneLink.href = 'tel:' + String(storeConfig.customerServicePhone || '').replace(/[^\d+]/g, '');
+      document.getElementById('chatDirectWaLink').href = `https://wa.me/${String(storeConfig.whatsappAdmin || '').replace(/\D/g, '')}?text=${encodeURIComponent('Halo CS ' + storeConfig.storeName)}`;
+
+      const vEl = document.getElementById('heroVideo');
+      const sEl = document.getElementById('heroVideoSrc');
+      if (sanitizeUrl(storeConfig.heroPosterUrl)) vEl.poster = sanitizeUrl(storeConfig.heroPosterUrl);
+      if (sanitizeUrl(storeConfig.heroVideoUrl) && sEl.src !== sanitizeUrl(storeConfig.heroVideoUrl)) {
+        sEl.src = sanitizeUrl(storeConfig.heroVideoUrl);
+        vEl.load();
+      }
+      if (storeConfig.turnstileSiteKey && !turnstileLoaded) {
+        turnstileLoaded = true;
+        const sc = document.createElement('script');
+        sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        sc.async = true; sc.defer = true;
+        document.head.appendChild(sc);
+      }
+
+      restoreCustomerSession_();
+      detectUserRegion();
+      document.getElementById('loadingState').classList.add('hidden');
+      document.getElementById('productGrid').classList.remove('hidden');
+      selectStoreTab(currentTab, true);
+      updateCartUI();
+      handleHashRoute_();
+    }
+
+    function handleHashRoute_() {
+      const m = String(window.location.hash || '').match(/^#\/p\/(.+)$/);
+      if (m && allProducts.length) {
+        const pid = decodeURIComponent(m[1]);
+        if (allProducts.some(p => p.id === pid)) {
+          if (currentTab === 'Home') selectStoreTab('Semua', true);
+          openProductModal(pid);
+        }
+      }
+    }
+
+    function detectUserRegion() {
+      const saved = storageGet_('nthrls_region', 'santara_region');
+      if (saved) {
+        const found = REGIONS.find(r => r.code === saved);
+        if (found) { activeRegion = found; updateRegionUI(false); return; }
+      }
+      let tz = '';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      if (tz.startsWith('Asia/Singapore')) activeRegion = REGIONS[2];
+      else if (tz.startsWith('Asia/Kuala_Lumpur')) activeRegion = REGIONS[1];
+      else activeRegion = REGIONS[0];
+      updateRegionUI(true);
+    }
+
+    function updateRegionUI(show) {
+      const lbl = `${activeRegion.code} / ${activeRegion.currency}`;
+      document.getElementById('navRegionBtn').textContent = lbl;
+      document.getElementById('mobileRegionBtn').textContent = 'REGION: ' + lbl;
+      const bar = document.getElementById('regionNoticeBar');
+      if (show) {
+        document.getElementById('regionNoticeText').textContent = activeRegion.currency === 'USD'
+          ? `Region: ${activeRegion.name} (Estimasi USD @ IDR ${Number(storeConfig.usdExchangeRate).toLocaleString('id-ID')}).`
+          : `Wilayah: Indonesia (IDR).`;
+        bar.classList.remove('hidden');
+      } else bar.classList.add('hidden');
+    }
+
+    function dismissRegionNotice() { storageSet_('nthrls_region', activeRegion.code); document.getElementById('regionNoticeBar').classList.add('hidden'); }
+
+    function openRegionModal() {
+      document.getElementById('regionOptionsList').innerHTML = REGIONS.map(r =>
+        `<button type="button" onclick="selectRegion(${jsArg(r.code)})" class="w-full text-left p-3 border flex justify-between text-xs ${r.code === activeRegion.code ? 'bg-[#0A0A0A] text-white border-[#0A0A0A]' : 'border-[#E5E5E5]'}"><span><strong>${escapeHtml(r.name)}</strong><br><span class="text-[11px] opacity-80">${escapeHtml(r.desc)}</span></span><span class="font-mono-num font-bold">${escapeHtml(r.currency)}</span></button>`
+      ).join('');
+      document.getElementById('regionModal').classList.remove('hidden');
+      pushNavState_('regionModal');
+    }
+    function closeRegionModal() { document.getElementById('regionModal').classList.add('hidden'); removeNavState_('regionModal'); }
+    function selectRegion(code) {
+      const f = REGIONS.find(r => r.code === code);
+      if (!f) return;
+      activeRegion = f; storageSet_('nthrls_region', f.code); updateRegionUI(false); closeRegionModal(); renderProducts(); updateCartUI();
+    }
+
+    function toggleSearchBar() {
+      const w = document.getElementById('searchBarWrap');
+      w.classList.toggle('hidden');
+      if (!w.classList.contains('hidden')) document.getElementById('searchInput').focus();
+    }
+    function toggleMobileMenu(open) {
+      document.getElementById('mobileMenuDrawer').classList.toggle('hidden', !open);
+      if (open) pushNavState_('mobileMenuDrawer'); else removeNavState_('mobileMenuDrawer');
+    }
+
+    function openPolicyModal(kind) {
+      const p = storeConfig.policies || {};
+      const titles = { terms: 'SYARAT & KETENTUAN', return: 'KEBIJAKAN RETUR', shipping: 'KEBIJAKAN PENGIRIMAN', about: 'TENTANG & KONTAK', faq: 'FAQ' };
+      document.getElementById('policyModalTitle').textContent = titles[kind] || 'KEBIJAKAN';
+      document.getElementById('policyModalBody').textContent = p[kind] || 'Informasi belum tersedia.';
+      document.getElementById('policyModal').classList.remove('hidden');
+      pushNavState_('policyModal');
+    }
+    function closePolicyModal() { document.getElementById('policyModal').classList.add('hidden'); removeNavState_('policyModal'); }
+
+    function openPrivacyModal() {
+      document.getElementById('privacyControllerText').textContent = (storeConfig.policies && storeConfig.policies.privacyExtra) || 'Pengendali Data: [ISI DATA USAHA]';
+      document.getElementById('pdpResultBox').classList.add('hidden');
+      document.getElementById('pdpForm').reset();
+      document.getElementById('privacyModal').classList.remove('hidden');
+      pushNavState_('privacyModal');
+      loadCaptcha('pdp');
+    }
+    function closePrivacyModal() { document.getElementById('privacyModal').classList.add('hidden'); removeNavState_('privacyModal'); }
+
+    function handlePdpRequest(e) {
+      e.preventDefault();
+      const ans = storeConfig.turnstileSiteKey ? turnstileTokens.pdp : document.getElementById('pdpCaptchaAnswer').value;
+      const btn = document.getElementById('btnSubmitPdp');
+      btn.disabled = true; btn.textContent = 'MENGIRIM...';
+      google.script.run
+        .withSuccessHandler(res => {
+          btn.disabled = false; btn.textContent = 'KIRIM PERMINTAAN UU PDP';
+          const box = document.getElementById('pdpResultBox'); box.textContent = res.message; box.classList.remove('hidden');
+          document.getElementById('pdpForm').reset(); loadCaptcha('pdp');
+        })
+        .withFailureHandler(err => { btn.disabled = false; btn.textContent = 'KIRIM PERMINTAAN UU PDP'; showToast(friendlyClientError_(err)); loadCaptcha('pdp'); })
+        .requestDataPrivacyAction({
+          actionType: document.getElementById('pdpActionType').value,
+          noWa: document.getElementById('pdpWaInput').value,
+          detail: document.getElementById('pdpDetailInput').value,
+          website: document.getElementById('pdpHpWebsite').value,
+          captchaToken: pdpCaptchaToken, captchaAnswer: ans, clientId: getClientId()
+        });
+    }
+
+    function selectStoreTab(tab, skipScroll) {
+      currentTab = tab;
+      document.getElementById('heroSection').classList.toggle('hidden', tab !== 'Home');
+      document.getElementById('catalog').classList.toggle('hidden', tab === 'Home');
+      const map = {
+        Home: { sub: 'COMPLETE ARCHIVE', title: 'ALL PRODUCTS' }, Semua: { sub: 'COMPLETE ARCHIVE', title: 'ALL PRODUCTS' },
+        NewArrivals: { sub: 'LATEST DROP', title: 'NEW ARRIVALS' }, Perfume: { sub: 'FRAGRANCE', title: 'FRAGRANCE' },
+        'Sablon Kaos': { sub: 'APPAREL STUDIO', title: 'APPAREL' }
+      };
+      const m = map[tab] || map.Semua;
+      document.getElementById('catalogSectionSub').textContent = m.sub;
+      document.getElementById('catalogSectionTitle').textContent = m.title;
+      document.querySelectorAll('.nav-link').forEach(b => {
+        b.className = b.dataset.nav === tab ? 'nav-link text-[#0A0A0A] border-b border-[#0A0A0A] pb-0.5' : 'nav-link hover:text-[#0A0A0A]';
+      });
+      const pill = tab === 'Home' ? 'Semua' : tab;
+      document.querySelectorAll('.pill-btn').forEach(b => {
+        b.className = b.dataset.pill === pill ? 'pill-btn text-[#0A0A0A] border-b border-[#0A0A0A] pb-1 whitespace-nowrap' : 'pill-btn text-[#595959] pb-1 whitespace-nowrap';
+      });
+      renderProducts();
+      if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+      const sort = document.getElementById('sortSelect').value;
+      let list = allProducts.filter(p => {
+        let ok = true;
+        if (currentTab === 'NewArrivals') ok = !!p.isNewArrival;
+        else if (currentTab === 'Perfume') ok = p.kategori === 'Perfume';
+        else if (currentTab === 'Sablon Kaos') ok = p.kategori !== 'Perfume';
+        return ok && (p.nama.toLowerCase().includes(q) || p.deskripsi.toLowerCase().includes(q));
+      });
+      if (sort === 'price-asc') list.sort((a, b) => a.harga - b.harga);
+      if (sort === 'price-desc') list.sort((a, b) => b.harga - a.harga);
+      document.getElementById('productCount').textContent = list.length + ' ITEMS';
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+      grid.className = 'catalog-grid';
+      if (!list.length) { grid.classList.add('hidden'); empty.classList.remove('hidden'); return; }
+      empty.classList.add('hidden');
+      grid.classList.remove('hidden');
+      grid.innerHTML = list.map(p => `
+        <div onclick="openProductModal(${jsArg(p.id)})" class="cursor-pointer group flex flex-col">
+          <div class="relative bg-[#F4F4F4] aspect-[3/4] overflow-hidden mb-3">
+            ${p.badge ? `<span class="absolute top-2 left-2 z-10 bg-[#0A0A0A] text-white text-[11px] font-semibold uppercase px-2 py-0.5">${escapeHtml(p.badge)}</span>` : ''}
+            ${p.stok <= 0 ? `<span class="absolute inset-0 bg-white/75 z-10 flex items-center justify-center font-display text-sm font-bold uppercase">SOLD OUT</span>` : ''}
+            <img src="${escapeHtml(sanitizeUrl(p.gambarUrl))}" alt="${escapeHtml(p.nama)}" width="400" height="533" loading="lazy" decoding="async" class="w-full h-full object-cover">
+          </div>
+          <span class="text-[11px] uppercase text-[#595959]">${escapeHtml(p.kategori)}</span>
+          <h3 class="font-display text-xs sm:text-sm font-semibold uppercase line-clamp-2 my-0.5">${escapeHtml(p.nama)}</h3>
+          <p class="font-mono-num text-xs text-[#333]">${formatPrice(p.harga)}</p>
+        </div>
+      `).join('');
+    }
+
+    function openProductModal(id) {
+      const p = allProducts.find(x => x.id === id);
+      if (!p) return;
+      selectedProduct = p;
+      const availVar = (p.varian || []).find(v => !v.hasOwnStock || (Number(v.stock) || 0) > 0) || (p.varian || [])[0] || { name: 'Standard', price: p.harga, stock: p.stok, hasOwnStock: false };
+      selectedVariantObj = availVar;
+      modalQty = 1;
+      modalGalleryUrls = (p.gambarUrls && p.gambarUrls.length) ? p.gambarUrls : [p.gambarUrl];
+
+      const track = document.getElementById('modalGalleryTrack');
+      track.innerHTML = modalGalleryUrls.map((u, i) => `<div class="gallery-slide w-full h-full shrink-0 aspect-[3/4]"><img src="${escapeHtml(sanitizeUrl(u))}" alt="${escapeHtml(p.nama)}" width="600" height="800" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async" class="w-full h-full object-cover"></div>`).join('');
+      const thumbs = document.getElementById('modalGalleryThumbs');
+      const badge = document.getElementById('galleryCounterBadge');
+      if (modalGalleryUrls.length > 1) {
+        badge.textContent = `1/${modalGalleryUrls.length}`; badge.classList.remove('hidden'); thumbs.classList.remove('hidden');
+        thumbs.innerHTML = modalGalleryUrls.map((u, i) => `<button type="button" onclick="jumpModalGallery(${i})" aria-label="Foto ${i + 1}" class="w-12 h-14 border border-[#D4D4D4] shrink-0"><img src="${escapeHtml(sanitizeUrl(u))}" alt="" width="48" height="56" loading="lazy" decoding="async" class="w-full h-full object-cover"></button>`).join('');
+      } else { badge.classList.add('hidden'); thumbs.classList.add('hidden'); }
+
+      document.getElementById('modalCategory').textContent = p.kategori;
+      document.getElementById('modalTitle').textContent = p.nama;
+      document.getElementById('modalDesc').textContent = p.deskripsi;
+      document.getElementById('modalNote').value = '';
+      document.getElementById('sizeGuidePanel').classList.add('hidden');
+      const sgBtn = document.getElementById('sizeGuideToggleBtn');
+      if (p.kategori !== 'Perfume') {
+        sgBtn.classList.remove('hidden');
+        const chart = (p.sizeGuide && p.sizeGuide.length) ? p.sizeGuide : storeConfig.defaultApparelSizeGuide;
+        document.getElementById('sizeGuideTableBody').innerHTML = chart.map(r => `<tr><td class="py-1 font-bold">${escapeHtml(r.size)}</td><td>${escapeHtml(r.chest)}</td><td>${escapeHtml(r.length)}</td><td>${escapeHtml(r.sleeve)}</td></tr>`).join('');
+      } else sgBtn.classList.add('hidden');
+
+      updateSelectedVariantUI_();
+      updateProductJsonLd_(p);
+      try { if (window.location.hash !== '#/p/' + encodeURIComponent(p.id)) window.history.replaceState(null, '', '#/p/' + encodeURIComponent(p.id)); } catch (e) {}
+      document.getElementById('productModal').classList.remove('hidden');
+      pushNavState_('productModal');
+    }
+
+    function updateProductJsonLd_(p) {
+      const ld = {
+        '@context': 'https://schema.org', '@type': 'Product', name: p.nama, description: p.deskripsi,
+        image: p.gambarUrls || [p.gambarUrl],
+        offers: { '@type': 'Offer', priceCurrency: 'IDR', price: p.harga, availability: p.stok > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' }
+      };
+      const el = document.getElementById('productJsonLd');
+      if (el) el.textContent = JSON.stringify(ld).replace(/</g, '\\u003c');
+    }
+
+    function shareActiveProduct() {
+      if (!selectedProduct) return;
+      const base = window.location.href.split('#')[0];
+      copyTextValue(base + '#/p/' + encodeURIComponent(selectedProduct.id), 'Tautan produk disalin');
+    }
+
+    function getVariantAvailStock_(p, v) {
+      if (!p || !v) return 0;
+      return v.hasOwnStock ? (Number(v.stock) || 0) : (Number(p.stok) || 0);
+    }
+
+    function updateSelectedVariantUI_() {
+      const p = selectedProduct, v = selectedVariantObj;
+      if (!p || !v) return;
+      const avail = getVariantAvailStock_(p, v);
+      modalQty = Math.min(Math.max(1, modalQty), Math.max(1, avail));
+      document.getElementById('modalPrice').textContent = formatPrice(v.price);
+      document.getElementById('modalQtyDisplay').textContent = String(modalQty);
+      document.getElementById('modalStock').textContent = avail > 0 ? `STOK TERSEDIA: ${avail}` : 'STOK HABIS';
+      document.getElementById('modalAddBtn').disabled = avail <= 0;
+      document.getElementById('modalBuyNowBtn').disabled = avail <= 0;
+      document.getElementById('modalVariants').innerHTML = (p.varian || []).map((item, idx) => {
+        const s = getVariantAvailStock_(p, item);
+        const active = item.name === v.name;
+        return `<button type="button" ${s <= 0 ? 'disabled' : ''} onclick="selectVariantByIndex(${idx})" class="px-3 py-1.5 text-xs font-mono-num border ${active ? 'bg-[#0A0A0A] text-white border-[#0A0A0A]' : 'border-[#D4D4D4]'} disabled:opacity-40 disabled:line-through">${escapeHtml(item.name)}${s <= 0 ? ' (Habis)' : ''}</button>`;
+      }).join('');
+    }
+
+    function selectVariantByIndex(idx) {
+      if (!selectedProduct || !selectedProduct.varian[idx]) return;
+      selectedVariantObj = selectedProduct.varian[idx];
+      updateSelectedVariantUI_();
+    }
+
+    function jumpModalGallery(i) { const t = document.getElementById('modalGalleryTrack'); t.scrollTo({ left: i * t.clientWidth, behavior: 'smooth' }); }
+    function onModalGalleryScroll() {
+      const t = document.getElementById('modalGalleryTrack');
+      if (!t || !t.clientWidth || modalGalleryUrls.length <= 1) return;
+      document.getElementById('galleryCounterBadge').textContent = `${Math.min(modalGalleryUrls.length, Math.round(t.scrollLeft / t.clientWidth) + 1)}/${modalGalleryUrls.length}`;
+    }
+    function toggleSizeGuidePanel() { document.getElementById('sizeGuidePanel').classList.toggle('hidden'); }
+    function adjustModalQty(d) {
+      const maxQ = Math.min(20, Math.max(1, getVariantAvailStock_(selectedProduct, selectedVariantObj)));
+      modalQty = Math.max(1, Math.min(maxQ, modalQty + d));
+      document.getElementById('modalQtyDisplay').textContent = String(modalQty);
+    }
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+      removeNavState_('productModal');
+      try { if (window.location.hash.startsWith('#/p/')) window.history.replaceState(null, '', '#/'); } catch (e) {}
+    }
+
+    function loadCartFromStorage() {
+      const raw = storageGet_('nthrls_bag', 'santara_bag_v6');
+      try { cart = raw ? JSON.parse(raw).filter(i => i && Number(i.qty) > 0) : []; } catch (e) { cart = []; }
+    }
+    function saveCartToStorage() { storageSet_('nthrls_bag', JSON.stringify(cart)); }
+
+    function revalidateCart_() {
+      if (!allProducts.length || !cart.length) return;
+      let changed = false;
+      const next = [];
+      cart.forEach(item => {
+        const p = allProducts.find(x => x.id === item.id);
+        if (!p) { changed = true; return; }
+        const v = (p.varian || []).find(x => x.name === item.varian);
+        if (!v) { changed = true; return; }
+        const avail = getVariantAvailStock_(p, v);
+        if (avail <= 0) { changed = true; return; }
+        const adjQty = Math.min(item.qty, avail);
+        if (adjQty !== item.qty || v.price !== item.harga) changed = true;
+        next.push(Object.assign({}, item, { qty: adjQty, harga: v.price, gambarUrl: p.gambarUrl, nama: p.nama }));
+      });
+      if (changed) {
+        cart = next;
+        saveCartToStorage();
+        showToast('Keranjang disesuaikan dengan stok/harga terbaru');
+      }
+    }
+
+    function addToCartFromModal(buyNow) {
+      if (!selectedProduct || !selectedVariantObj) return;
+      const avail = getVariantAvailStock_(selectedProduct, selectedVariantObj);
+      if (avail <= 0) return;
+      const itemObj = { id: selectedProduct.id, nama: selectedProduct.nama, harga: selectedVariantObj.price, gambarUrl: selectedProduct.gambarUrl, varian: selectedVariantObj.name, note: document.getElementById('modalNote').value.trim(), qty: modalQty };
+      if (buyNow) { buyNowItems = [itemObj]; closeProductModal(); openCheckoutModal(true); return; }
+      const ex = cart.find(c => c.id === itemObj.id && c.varian === itemObj.varian && c.note === itemObj.note);
+      if (ex) ex.qty = Math.min(avail, ex.qty + itemObj.qty); else cart.push(itemObj);
+      saveCartToStorage(); updateCartUI(); closeProductModal(); toggleCart(true);
+    }
+
+    function toggleCart(open) {
+      if (open) { revalidateCart_(); updateCartUI(); document.getElementById('cartDrawer').classList.remove('hidden'); pushNavState_('cartDrawer'); }
+      else { document.getElementById('cartDrawer').classList.add('hidden'); removeNavState_('cartDrawer'); }
+    }
+    function updateCartQty(idx, d) { cart[idx].qty += d; if (cart[idx].qty <= 0) cart.splice(idx, 1); saveCartToStorage(); updateCartUI(); }
+
+    function updateCartUI() {
+      const cnt = cart.reduce((s, c) => s + c.qty, 0);
+      const tot = cart.reduce((s, c) => s + c.harga * c.qty, 0);
+      document.getElementById('cartBadge').textContent = `(${cnt})`;
+      document.getElementById('cartTotal').textContent = formatPrice(tot);
+      document.getElementById('checkoutTriggerBtn').disabled = cart.length === 0;
+      const el = document.getElementById('cartItems');
+      if (!cart.length) { el.innerHTML = '<p class="text-center py-16 text-xs text-[#595959]">Keranjang masih kosong.</p>'; return; }
+      el.innerHTML = cart.map((item, idx) => `
+        <div class="flex gap-3 border-b border-[#EFEFEF] pb-4 text-xs">
+          <img src="${escapeHtml(sanitizeUrl(item.gambarUrl))}" alt="${escapeHtml(item.nama)}" width="64" height="80" loading="lazy" decoding="async" class="w-16 h-20 object-cover bg-[#F4F4F4]">
+          <div class="flex-1">
+            <div class="font-display font-semibold uppercase">${escapeHtml(item.nama)}</div>
+            <div class="text-[11px] text-[#595959] font-mono-num">${escapeHtml(item.varian)}</div>
+            <div class="font-mono-num font-semibold mt-1">${formatPrice(item.harga)}</div>
+            <div class="flex items-center gap-2 mt-2">
+              <button onclick="updateCartQty(${idx}, -1)" aria-label="Kurangi" class="w-6 h-6 border border-[#D4D4D4]">-</button>
+              <span class="font-mono-num">${item.qty}</span>
+              <button onclick="updateCartQty(${idx}, 1)" aria-label="Tambah" class="w-6 h-6 border border-[#D4D4D4]">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleLiveChat(open) {
+      document.getElementById('liveChatPanel').classList.toggle('hidden', !open);
+      document.getElementById('liveChatToggleBtn').classList.toggle('hidden', open);
+      if (open) {
+        if (!liveChatInitialized) {
+          liveChatInitialized = true;
+          appendLiveChatMessage('bot', `Halo! Selamat datang di ${storeConfig.storeName}. CS WhatsApp: ${storeConfig.customerServicePhone}.`);
+        }
+        pushNavState_('liveChat');
+      } else removeNavState_('liveChat');
+    }
+    function appendLiveChatMessage(sender, text) {
+      liveChatMessages.push({ sender: sender, text: String(text || '') });
+      const box = document.getElementById('liveChatMessages');
+      box.innerHTML = '';
+      liveChatMessages.forEach(m => {
+        const w = document.createElement('div'); w.className = m.sender === 'user' ? 'flex justify-end' : 'flex justify-start';
+        const b = document.createElement('div'); b.className = m.sender === 'user' ? 'bg-[#0A0A0A] text-white px-3 py-2 max-w-[85%]' : 'bg-[#F4F4F4] border border-[#E5E5E5] px-3 py-2 max-w-[88%]';
+        b.textContent = m.text; w.appendChild(b); box.appendChild(w);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+    function handleLiveChatSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('liveChatInput');
+      const raw = inp.value.trim(); if (!raw) return;
+      inp.value = ''; appendLiveChatMessage('user', raw);
+      const q = raw.toLowerCase();
+      let reply = `Hubungi layanan CS resmi kami di ${storeConfig.customerServicePhone} untuk bantuan langsung.`;
+      if (q.includes('order') || q.includes('resi')) reply = `Cek status dan resi di menu TRACK atau di menu ACCOUNT (Riwayat Pesanan Saya).`;
+      else if (q.includes('ongkir') || q.includes('kirim')) reply = `Pengiriman domestik mendukung kurir aktif (JNE, J&T, AnterAja, Wahana) dan internasional ke Malaysia & Singapore.`;
+      else if (q.includes('promo')) reply = `Login akun di menu ACCOUNT lalu masukkan kode promo pada langkah checkout (1x pakai per akun).`;
+      setTimeout(() => appendLiveChatMessage('bot', reply), 200);
+    }
+
+    function loadCaptcha(target) {
+      const slotMap = { checkout: ['checkoutTurnstileSlot', 'checkoutMathWrap', 'captchaQuestion', 'captchaAnswer'], account: ['accountTurnstileSlot', 'accountMathWrap', 'accCaptchaQuestion', 'accCaptchaAnswer'], pdp: ['pdpTurnstileSlot', 'pdpMathWrap', 'pdpCaptchaQuestion', 'pdpCaptchaAnswer'] };
+      const [tSlot, mWrap, qId, aId] = slotMap[target] || slotMap.checkout;
+      turnstileTokens[target] = '';
+      document.getElementById(aId).value = '';
+      google.script.run.withSuccessHandler(res => {
+        if (res.mode === 'turnstile' && res.siteKey && window.turnstile) {
+          document.getElementById(mWrap).classList.add('hidden');
+          const el = document.getElementById(tSlot); el.innerHTML = '';
+          window.turnstile.render(el, { sitekey: res.siteKey, callback: tok => { turnstileTokens[target] = tok; } });
+          if (target === 'account') accountCaptchaToken = 'turnstile';
+          else if (target === 'pdp') pdpCaptchaToken = 'turnstile';
+          else checkoutCaptchaToken = 'turnstile';
+        } else {
+          document.getElementById(mWrap).classList.remove('hidden');
+          document.getElementById(qId).textContent = res.question;
+          if (target === 'account') accountCaptchaToken = res.token;
+          else if (target === 'pdp') pdpCaptchaToken = res.token;
+          else checkoutCaptchaToken = res.token;
+        }
+      }).generateCaptcha();
+    }
+
+    function getActiveCheckoutItems() { return (buyNowItems && buyNowItems.length) ? buyNowItems : cart; }
+    function onShippingCountryChange() {
+      const c = document.getElementById('shippingCountrySelect').value;
+      const isIntl = c === 'MY' || c === 'SG';
+      document.getElementById('intlShippingFields').classList.toggle('hidden', !isIntl);
+      document.getElementById('intlPaymentNotice').classList.toggle('hidden', !isIntl);
+      document.getElementById('domesticSearchWrap').classList.toggle('hidden', isIntl);
+      document.getElementById('intlCityInput').required = isIntl;
+      document.getElementById('intlPostalInput').required = isIntl;
+      selectedShippingObj = isIntl ? { courierCode: c, service: 'International (WA)', cost: 0, isManualConfirm: true } : null;
+      updateCheckoutSummary();
+    }
+
+    function searchDestinationCheckout() {
+      const q = document.getElementById('destSearchInput').value.trim();
+      if (q.length < 3) { showToast('Ketik minimal 3 huruf/kode pos'); return; }
+      const btn = document.getElementById('btnDestSearch');
+      btn.disabled = true; btn.textContent = '...';
+      google.script.run
+        .withSuccessHandler(list => {
+          btn.disabled = false; btn.textContent = 'CARI';
+          lastDestSearchResults = list || [];
+          const box = document.getElementById('destSearchResults');
+          box.classList.remove('hidden');
+          box.innerHTML = lastDestSearchResults.length ? lastDestSearchResults.map((d, i) => `<button type="button" onclick="selectCheckoutDestinationByIndex(${i})" class="w-full text-left px-3 py-2 text-xs hover:bg-[#0A0A0A] hover:text-white">${escapeHtml(d.label)}</button>`).join('') : '<div class="p-2 text-xs text-[#595959]">Tidak ditemukan.</div>';
+        })
+        .withFailureHandler(err => { btn.disabled = false; btn.textContent = 'CARI'; showToast(friendlyClientError_(err)); })
+        .searchShippingDestination(q, getClientId());
+    }
+
+    function selectCheckoutDestinationByIndex(i) {
+      const d = lastDestSearchResults[i]; if (!d) return;
+      selectedDestObj = d;
+      document.getElementById('destSearchResults').classList.add('hidden');
+      document.getElementById('selectedDestText').textContent = d.label;
+      document.getElementById('selectedDestBadge').classList.remove('hidden');
+      const cont = document.getElementById('shippingOptionsContainer');
+      cont.innerHTML = '<p class="text-xs text-[#595959] py-2">Menghitung tarif ongkir...</p>';
+      google.script.run
+        .withSuccessHandler(res => {
+          shippingQuoteToken = res.quoteToken;
+          shippingOptions = res.options || [];
+          selectedShippingObj = shippingOptions[0] || null;
+          renderShippingOptions();
+          updateCheckoutSummary();
+        })
+        .withFailureHandler(err => { cont.innerHTML = `<p class="text-xs text-red-700">${escapeHtml(friendlyClientError_(err))}</p>`; })
+        .calculateShippingRates(d.id, d.label, getActiveCheckoutItems(), getClientId());
+    }
+
+    function clearSelectedDestination() {
+      selectedDestObj = null; shippingQuoteToken = ''; shippingOptions = []; selectedShippingObj = null;
+      document.getElementById('selectedDestBadge').classList.add('hidden');
+      document.getElementById('shippingOptionsContainer').innerHTML = '';
+      updateCheckoutSummary();
+    }
+
+    function renderShippingOptions() {
+      const cont = document.getElementById('shippingOptionsContainer');
+      cont.innerHTML = shippingOptions.map((o, idx) => {
+        const active = selectedShippingObj && selectedShippingObj.key === o.key;
+        return `<button type="button" onclick="selectShippingOption(${idx})" class="w-full text-left p-2.5 border flex justify-between text-xs ${active ? 'bg-[#0A0A0A] text-white border-[#0A0A0A]' : 'border-[#E5E5E5]'}"><span><strong>${escapeHtml(o.courierName)}</strong> ${escapeHtml(o.service)} (${escapeHtml(o.etd)})</span><span class="font-mono-num font-bold">${o.isManualConfirm ? 'WA' : formatPrice(o.cost)}</span></button>`;
+      }).join('');
+    }
+    function selectShippingOption(idx) { selectedShippingObj = shippingOptions[idx]; renderShippingOptions(); updateCheckoutSummary(); }
+
+    function renderPaymentMethods() {
+      document.getElementById('paymentMethodsContainer').innerHTML = (storeConfig.paymentMethods || []).map(m => {
+        const active = m.id === selectedPaymentId;
+        return `<button type="button" onclick="selectPaymentMethod(${jsArg(m.id)})" class="text-left p-2.5 border text-xs ${active ? 'bg-[#0A0A0A] text-white border-[#0A0A0A]' : 'border-[#E5E5E5]'}"><div class="font-semibold uppercase">${escapeHtml(m.name)}</div><div class="text-[11px] opacity-80">${escapeHtml(m.desc)}</div></button>`;
+      }).join('');
+    }
+    function selectPaymentMethod(id) { selectedPaymentId = id; renderPaymentMethods(); updateCheckoutSummary(); }
+
+    function applyPromo() {
+      const code = document.getElementById('promoInput').value.trim();
+      const fb = document.getElementById('promoFeedback');
+      if (!code) { activePromo = null; fb.classList.add('hidden'); updateCheckoutSummary(); return; }
+      const subtotal = getActiveCheckoutItems().reduce((s, c) => s + c.harga * c.qty, 0);
+      google.script.run
+        .withSuccessHandler(res => {
+          fb.classList.remove('hidden');
+          if (res.valid) { activePromo = res; fb.textContent = '✓ ' + res.label; fb.className = 'text-[11px] text-emerald-700 font-semibold'; }
+          else { activePromo = null; fb.textContent = '✕ ' + res.message; fb.className = 'text-[11px] text-red-700'; }
+          updateCheckoutSummary();
+        })
+        .withFailureHandler(err => { fb.textContent = '✕ ' + friendlyClientError_(err); fb.classList.remove('hidden'); })
+        .checkPromoCode(code, getClientId(), subtotal, document.getElementById('custWa').value.trim(), customerToken);
+    }
+
+    function updateCheckoutSummary() {
+      const subtotal = getActiveCheckoutItems().reduce((s, c) => s + c.harga * c.qty, 0);
+      const disc = activePromo ? Math.min(subtotal, activePromo.type === 'percent' ? Math.round(subtotal * (activePromo.value / 100)) : activePromo.value) : 0;
+      const ship = selectedShippingObj ? (Number(selectedShippingObj.cost) || 0) : 0;
+      const total = Math.max(0, subtotal - disc + ship);
+      document.getElementById('summarySubtotal').textContent = formatPrice(subtotal);
+      document.getElementById('summaryDiscountRow').classList.toggle('hidden', disc <= 0);
+      document.getElementById('summaryDiscountVal').textContent = '-' + formatPrice(disc);
+      document.getElementById('summaryShippingVal').textContent = selectedShippingObj ? (selectedShippingObj.isManualConfirm ? 'Konfirmasi WA' : formatPrice(ship)) : 'Pilih kurir';
+      document.getElementById('checkoutTotalDisplay').textContent = formatPrice(total);
+      const cn = document.getElementById('checkoutCurrencyNote');
+      if (activeRegion.currency === 'USD') { cn.textContent = `Tagihan resmi: ${formatIDR(total)} (USD hanya referensi)`; cn.classList.remove('hidden'); }
+      else cn.classList.add('hidden');
+    }
+
+    function openCheckoutModal(isBuyNow) {
+      if (!customerToken || !customerUser) {
+        pendingCheckoutAfterLogin = !!isBuyNow;
+        showToast('Silakan login akun untuk checkout');
+        openAccountModal('login');
+        return;
+      }
+      if (!isBuyNow) { buyNowItems = null; revalidateCart_(); if (!cart.length) { showToast('Keranjang kosong'); return; } }
+      toggleCart(false);
+      activePromo = null; checkoutIdempotencyKey = makeIdempotencyKey();
+      clearSelectedDestination();
+      document.getElementById('custName').value = customerUser.nama || '';
+      document.getElementById('custWa').value = customerUser.noWa || '';
+      document.getElementById('custEmail').value = customerUser.email || '';
+      const savedAddr = storageGet_('nthrls_addr_' + customerUser.accountId);
+      if (savedAddr) document.getElementById('custAddress').value = savedAddr;
+      document.getElementById('checkoutClosedBanner').classList.toggle('hidden', storeConfig.checkoutEnabled);
+      document.getElementById('submitOrderBtn').disabled = !storeConfig.checkoutEnabled;
+      renderPaymentMethods();
+      onShippingCountryChange();
+      document.getElementById('checkoutFormContainer').classList.remove('hidden');
+      document.getElementById('checkoutSuccessContainer').classList.add('hidden');
+      document.getElementById('checkoutModal').classList.remove('hidden');
+      pushNavState_('checkoutModal');
+      loadCaptcha('checkout');
+    }
+
+    function closeCheckoutModal() {
+      buyNowItems = null;
+      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+      document.getElementById('checkoutModal').classList.add('hidden');
+      removeNavState_('checkoutModal');
+    }
+
+    function startPayCountdown_(expiresAtMs) {
+      if (countdownTimer) clearInterval(countdownTimer);
+      const el = document.getElementById('successDeadlineText');
+      function tick() {
+        const rem = Math.max(0, expiresAtMs - Date.now());
+        const h = Math.floor(rem / 3600000), m = Math.floor((rem % 3600000) / 60000), s = Math.floor((rem % 60000) / 1000);
+        el.textContent = rem > 0 ? `Batas konfirmasi pembayaran: ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} (24 jam)` : 'Batas waktu 24 jam berakhir.';
+      }
+      tick();
+      countdownTimer = setInterval(tick, 1000);
+    }
+
+    function handleCheckout(e) {
+      e.preventDefault();
+      const country = document.getElementById('shippingCountrySelect').value;
+      if (country === 'ID' && (!selectedShippingObj || !shippingQuoteToken)) { showToast('Pilih tujuan & kurir dulu'); return; }
+      const ans = storeConfig.turnstileSiteKey ? turnstileTokens.checkout : document.getElementById('captchaAnswer').value;
+      const btn = document.getElementById('submitOrderBtn');
+      btn.disabled = true; btn.textContent = 'MEMPROSES...';
+      const addrVal = document.getElementById('custAddress').value;
+      if (customerUser && addrVal) storageSet_('nthrls_addr_' + customerUser.accountId, addrVal);
+
+      const payload = {
+        nama: document.getElementById('custName').value, noWa: document.getElementById('custWa').value,
+        email: document.getElementById('custEmail').value, alamat: addrVal, catatan: document.getElementById('custNote').value,
+        customerToken: customerToken, shippingCountry: country,
+        intlCity: document.getElementById('intlCityInput').value, intlPostal: document.getElementById('intlPostalInput').value,
+        shippingQuoteToken: country === 'ID' ? shippingQuoteToken : '',
+        selectedCourierKey: (country === 'ID' && selectedShippingObj) ? selectedShippingObj.key : '',
+        paymentMethod: selectedPaymentId, promoCode: activePromo ? activePromo.code : '',
+        privacyConsent: document.getElementById('checkoutPrivacyConsent').checked,
+        idempotencyKey: checkoutIdempotencyKey, website: document.getElementById('hpWebsite').value,
+        captchaToken: checkoutCaptchaToken, captchaAnswer: ans, clientId: getClientId(), items: getActiveCheckoutItems()
+      };
+
+      google.script.run
+        .withSuccessHandler(res => {
+          btn.disabled = false; btn.textContent = 'PLACE ORDER NOW';
+          allProducts = res.storeData.products; renderProducts();
+          lastOrderNominal = res.totalHarga;
+          lastPayAccount = (res.paymentMethod && res.paymentMethod.account) || '';
+          document.getElementById('checkoutFormContainer').classList.add('hidden');
+          document.getElementById('checkoutSuccessContainer').classList.remove('hidden');
+          document.getElementById('successOrderId').textContent = res.orderId;
+          document.getElementById('successShippingInfo').textContent = res.shippingLabel;
+          const sw = document.getElementById('successStockWarning'); sw.textContent = res.stockWarning || ''; sw.classList.toggle('hidden', !res.stockWarning);
+          startPayCountdown_(res.expiresAtMs || (Date.now() + 24 * 3600000));
+          renderPaymentInstruction(res.paymentMethod, res.totalHarga);
+          const waText = encodeURIComponent(`Halo ${storeConfig.storeName}, konfirmasi order *${res.orderId}*\nTotal: *${formatIDR(res.totalHarga)}*\n${res.itemsSummary}`);
+          document.getElementById('waConfirmLink').href = `https://wa.me/${String(storeConfig.whatsappAdmin || '').replace(/\D/g, '')}?text=${waText}`;
+          if (buyNowItems) buyNowItems = null; else { cart = []; saveCartToStorage(); updateCartUI(); }
+          document.getElementById('checkoutForm').reset();
+        })
+        .withFailureHandler(err => { btn.disabled = false; btn.textContent = 'PLACE ORDER NOW'; showToast(friendlyClientError_(err)); loadCaptcha('checkout'); })
+        .submitOrder(payload);
+    }
+
+    function calcCRC16(str) {
+      let crc = 0xFFFF;
+      for (let c = 0; c < str.length; c++) {
+        crc ^= str.charCodeAt(c) << 8;
+        for (let i = 0; i < 8; i++) { crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1); crc &= 0xFFFF; }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+    function generateDynamicQris(staticQris, amount) {
+      const clean = staticQris.trim().slice(0, -4).replace('010211', '010212');
+      const parts = clean.split('5802ID');
+      if (parts.length !== 2) return staticQris;
+      const nom = String(Math.round(amount));
+      const payload = parts[0] + '54' + String(nom.length).padStart(2, '0') + nom + '5802ID' + parts[1];
+      return payload + calcCRC16(payload);
+    }
+    function renderPaymentInstruction(pm, total) {
+      document.getElementById('qrisTotalDisplay').textContent = formatIDR(total);
+      document.getElementById('successPayTitle').textContent = pm.name;
+      const box = document.getElementById('qrisBox'); box.innerHTML = '';
+      const copyAccBtn = document.getElementById('copyAccountBtn');
+      if (pm.id === 'QRIS' && storeConfig.qrisRawString) {
+        new QRCode(box, { text: generateDynamicQris(storeConfig.qrisRawString, total), width: 190, height: 190 });
+        document.getElementById('qrisModeHint').textContent = 'Scan QRIS lalu konfirmasi via WhatsApp.';
+        copyAccBtn.classList.add('hidden');
+      } else {
+        box.textContent = pm.account || 'Konfirmasi pembayaran via WhatsApp.';
+        document.getElementById('qrisModeHint').textContent = 'Transfer sesuai nominal lalu kirim bukti via WhatsApp.';
+        copyAccBtn.classList.toggle('hidden', !pm.account);
+      }
+    }
+
+    function restoreCustomerSession_() {
+      const saved = storageGet_('nthrls_cust_token');
+      if (!saved) { updateCustomerNavUI_(); return; }
+      google.script.run.withSuccessHandler(res => {
+        if (res && res.valid) { customerToken = saved; customerUser = res.user; }
+        else { customerToken = ''; customerUser = null; storageDel_('nthrls_cust_token'); }
+        updateCustomerNavUI_();
+      }).verifyCustomerSession(saved);
+    }
+
+    function updateCustomerNavUI_() {
+      const label = (customerUser && customerUser.nama) ? String(customerUser.nama).split(' ')[0].toUpperCase() : 'ACCOUNT';
+      document.getElementById('navAccountBtn').textContent = label;
+      document.getElementById('mobileAccountBtn').textContent = customerUser ? 'ACCOUNT: ' + label : 'ACCOUNT / LOGIN';
+    }
+
+    function openAccountModal(tab) {
+      const logged = !!(customerUser && customerToken);
+      document.getElementById('accountLoggedInBox').classList.toggle('hidden', !logged);
+      document.getElementById('accountAuthBox').classList.toggle('hidden', logged);
+      if (logged) {
+        document.getElementById('accUserNameDisplay').textContent = customerUser.nama;
+        document.getElementById('accUserIdDisplay').textContent = customerUser.accountId;
+        document.getElementById('accUserEmailDisplay').textContent = customerUser.email;
+        document.getElementById('accUserWaDisplay').textContent = customerUser.noWa;
+        loadCustomerOrders_();
+      } else switchAccountTab(tab || 'login');
+      document.getElementById('accountModal').classList.remove('hidden');
+      pushNavState_('accountModal');
+    }
+    function closeAccountModal() { document.getElementById('accountModal').classList.add('hidden'); removeNavState_('accountModal'); }
+
+    function switchAccountTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('customerLoginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('customerRegisterForm').classList.toggle('hidden', isLogin);
+      document.getElementById('accTabLogin').className = isLogin ? 'flex-1 pb-2 border-b-2 border-[#0A0A0A]' : 'flex-1 pb-2 border-b-2 border-transparent text-[#595959]';
+      document.getElementById('accTabRegister').className = !isLogin ? 'flex-1 pb-2 border-b-2 border-[#0A0A0A]' : 'flex-1 pb-2 border-b-2 border-transparent text-[#595959]';
+      if (!isLogin) loadCaptcha('account');
+    }
+
+    function handleRequestRegOtp() {
+      const email = document.getElementById('regEmail').value.trim();
+      if (!email) { showToast('Masukkan email dulu'); return; }
+      const btn = document.getElementById('btnSendRegOtp'); btn.disabled = true; btn.textContent = '...';
+      google.script.run
+        .withSuccessHandler(res => { btn.disabled = false; btn.textContent = 'KIRIM KODE'; showToast(res.message); })
+        .withFailureHandler(err => { btn.disabled = false; btn.textContent = 'KIRIM KODE'; showToast(friendlyClientError_(err)); })
+        .requestRegisterOtp(email, getClientId());
+    }
+
+    function handleCustomerLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnCustomerLogin'); btn.disabled = true; btn.textContent = '...';
+      google.script.run
+        .withSuccessHandler(res => {
+          btn.disabled = false; btn.textContent = 'LOGIN';
+          customerToken = res.token; customerUser = res.user;
+          storageSet_('nthrls_cust_token', res.token); updateCustomerNavUI_(); closeAccountModal();
+          if (pendingCheckoutAfterLogin !== null) { const f = pendingCheckoutAfterLogin; pendingCheckoutAfterLogin = null; openCheckoutModal(f); }
+        })
+        .withFailureHandler(err => { btn.disabled = false; btn.textContent = 'LOGIN'; showToast(friendlyClientError_(err)); })
+        .loginCustomerAccount(document.getElementById('loginEmail').value, document.getElementById('loginPassword').value, getClientId());
+    }
+
+    function handleCustomerRegister(e) {
+      e.preventDefault();
+      const ans = storeConfig.turnstileSiteKey ? turnstileTokens.account : document.getElementById('accCaptchaAnswer').value;
+      const btn = document.getElementById('btnCustomerRegister'); btn.disabled = true; btn.textContent = '...';
+      google.script.run
+        .withSuccessHandler(res => {
+          btn.disabled = false; btn.textContent = 'CREATE ACCOUNT';
+          customerToken = res.token; customerUser = res.user;
+          storageSet_('nthrls_cust_token', res.token); updateCustomerNavUI_(); closeAccountModal();
+          if (pendingCheckoutAfterLogin !== null) { const f = pendingCheckoutAfterLogin; pendingCheckoutAfterLogin = null; openCheckoutModal(f); }
+        })
+        .withFailureHandler(err => { btn.disabled = false; btn.textContent = 'CREATE ACCOUNT'; showToast(friendlyClientError_(err)); loadCaptcha('account'); })
+        .registerCustomerAccount({
+          nama: document.getElementById('regName').value, email: document.getElementById('regEmail').value,
+          otp: document.getElementById('regOtpInput').value, noWa: document.getElementById('regWa').value,
+          password: document.getElementById('regPassword').value, privacyConsent: document.getElementById('regPrivacyConsent').checked,
+          website: document.getElementById('regHpWebsite').value, captchaToken: accountCaptchaToken, captchaAnswer: ans, clientId: getClientId()
+        });
+    }
+
+    function handleLogoutCustomer() {
+      const tok = customerToken; customerToken = ''; customerUser = null;
+      storageDel_('nthrls_cust_token'); updateCustomerNavUI_(); closeAccountModal();
+      google.script.run.logoutCustomerAccount(tok); showToast('Logged out');
+    }
+
+    function loadCustomerOrders_() {
+      const box = document.getElementById('customerOrdersBox');
+      box.innerHTML = '<p class="text-[#595959] text-center py-2">Memuat...</p>';
+      google.script.run
+        .withSuccessHandler(list => {
+          box.innerHTML = list.length ? list.map(o => `<div class="bg-white border border-[#E5E5E5] p-2"><div class="flex justify-between font-mono-num"><strong>${escapeHtml(o.orderId)}</strong><span>${escapeHtml(o.status)}</span></div><div class="text-[11px] text-[#595959]">${escapeHtml(o.tanggal)} • ${formatIDR(o.totalHarga)}</div>${o.noResi ? `<div class="text-[11px] font-mono-num">Resi: ${escapeHtml(o.noResi)}</div>` : ''}</div>`).join('') : '<p class="text-[#595959] text-center py-2">Belum ada pesanan.</p>';
+        })
+        .withFailureHandler(err => { box.textContent = friendlyClientError_(err); })
+        .getCustomerOrders(customerToken);
+    }
+
+    function toggleResetPasswordBox(show) { document.getElementById('resetPasswordBox').classList.toggle('hidden', !show); }
+    function handleRequestResetOtp() {
+      const email = document.getElementById('rstEmailInput').value.trim(); if (!email) return;
+      google.script.run.withSuccessHandler(r => showToast(r.message)).withFailureHandler(e => showToast(friendlyClientError_(e))).requestPasswordReset(email, getClientId());
+    }
+    function handleConfirmResetPassword() {
+      google.script.run
+        .withSuccessHandler(r => { toggleResetPasswordBox(false); showToast(r.message); })
+        .withFailureHandler(e => showToast(friendlyClientError_(e)))
+        .resetCustomerPassword(document.getElementById('rstEmailInput').value.trim(), document.getElementById('rstOtpInput').value.trim(), document.getElementById('rstNewPwInput').value, getClientId());
+    }
+
+    function openTrackModal() { document.getElementById('trackResult').classList.add('hidden'); document.getElementById('trackModal').classList.remove('hidden'); pushNavState_('trackModal'); }
+    function closeTrackModal() { document.getElementById('trackModal').classList.add('hidden'); removeNavState_('trackModal'); }
+    function handleTrackOrder() {
+      const resEl = document.getElementById('trackResult');
+      google.script.run
+        .withSuccessHandler(o => {
+          resEl.innerHTML = `<div class="flex justify-between font-mono-num font-bold"><span>${escapeHtml(o.orderId)}</span><span>${escapeHtml(o.status)}</span></div><div>${escapeHtml(o.tanggal)} • ${escapeHtml(o.kurir)}</div>${o.noResi ? `<div class="font-mono-num font-bold">RESI: ${escapeHtml(o.noResi)}</div>` : ''}<pre class="whitespace-pre-wrap font-sans">${escapeHtml(o.itemsDetail)}</pre><div class="font-mono-num font-bold text-right">${formatIDR(o.totalHarga)}</div>`;
+          resEl.classList.remove('hidden');
+        })
+        .withFailureHandler(e => { resEl.textContent = friendlyClientError_(e); resEl.classList.remove('hidden'); })
+        .trackOrderPublic(document.getElementById('trackOrderIdInput').value.trim(), document.getElementById('trackWaLast4Input').value.trim(), getClientId());
+    }
+
+    function openAdminGate() {
+      if (adminSessionToken) enterAdminPage();
+      else { document.getElementById('adminPinError').classList.add('hidden'); document.getElementById('adminPinInput').value = ''; document.getElementById('adminLoginModal').classList.remove('hidden'); pushNavState_('adminLoginModal'); }
+    }
+    function closeAdminLoginModal() { document.getElementById('adminLoginModal').classList.add('hidden'); removeNavState_('adminLoginModal'); }
+
+    function loginAdmin() {
+      const devTok = storageGet_('nthrls_adm_dev') || '';
+      const errEl = document.getElementById('adminPinError');
+      google.script.run
+        .withSuccessHandler(res => {
+          if (res && res.success) {
+            adminSessionToken = res.token; adminRole = res.role;
+            if (res.deviceToken) storageSet_('nthrls_adm_dev', res.deviceToken);
+            closeAdminLoginModal(); enterAdminPage();
+          } else { errEl.textContent = 'PIN salah.'; errEl.classList.remove('hidden'); }
+        })
+        .withFailureHandler(e => { errEl.textContent = friendlyClientError_(e); errEl.classList.remove('hidden'); })
+        .loginAdminSession(document.getElementById('adminPinInput').value, getClientId(), devTok);
+    }
+
+    function enterAdminPage() {
+      document.getElementById('storefrontView').classList.add('hidden');
+      document.getElementById('liveChatRoot').classList.add('hidden');
+      document.getElementById('adminPageView').classList.remove('hidden');
+      pushNavState_('adminPage');
+      refreshAdminData();
+    }
+    function exitAdminPage() {
+      document.getElementById('adminPageView').classList.add('hidden');
+      document.getElementById('storefrontView').classList.remove('hidden');
+      document.getElementById('liveChatRoot').classList.remove('hidden');
+      removeNavState_('adminPage');
+    }
+    function logoutAdmin() {
+      const t = adminSessionToken; adminSessionToken = null; exitAdminPage();
+      google.script.run.logoutAdminSession(t);
+    }
+
+    function getOrderFilterObj_(page) {
+      return {
+        page: page || 1,
+        query: document.getElementById('ordSearchInput').value.trim(),
+        dateFrom: document.getElementById('ordDateFrom').value,
+        dateTo: document.getElementById('ordDateTo').value,
+        status: document.getElementById('ordStatusFilter').value,
+        includeArchived: document.getElementById('ordIncludeArchived').checked
+      };
+    }
+    function applyOrderFilters(page) { refreshAdminData(getOrderFilterObj_(page)); }
+
+    function refreshAdminData(filterObj) {
+      google.script.run
+        .withSuccessHandler(applyAdminOverview)
+        .withFailureHandler(e => { showToast(friendlyClientError_(e)); if (String(e.message).toLowerCase().includes('sesi')) logoutAdmin(); })
+        .getAdminOverview(adminSessionToken, filterObj || getOrderFilterObj_(1));
+    }
+
+    function applyAdminOverview(data) {
+      adminRole = data.role || 'OWNER';
+      adminProductsCache = data.adminProducts || [];
+      adminOrdersCache = data.orders || [];
+      document.getElementById('adminRoleBadge').textContent = adminRole;
+      document.querySelectorAll('.owner-only-el').forEach(el => el.classList.toggle('hidden', adminRole !== 'OWNER'));
+      initStore(data.storeData);
+      document.getElementById('kpiRevenue').textContent = formatIDR(data.totalRevenue);
+      if (data.totalProfit !== null) document.getElementById('kpiProfit').textContent = formatIDR(data.totalProfit);
+      document.getElementById('kpiOrders').textContent = data.totalOrders;
+      document.getElementById('kpiProducts').textContent = allProducts.length;
+      document.getElementById('kpiMembers').textContent = data.accountCount || 0;
+      if (data.emailQuotaRemaining !== null) document.getElementById('kpiEmailQuota').textContent = data.emailQuotaRemaining;
+
+      const lowBox = document.getElementById('adminLowStockAlert');
+      if (data.lowStockProducts && data.lowStockProducts.length) {
+        lowBox.textContent = `Peringatan Stok Menipis (<= ${data.lowStockThreshold}): ` + data.lowStockProducts.join(', ');
+        lowBox.classList.remove('hidden');
+      } else lowBox.classList.add('hidden');
+
+      if (adminRole === 'OWNER') {
+        document.getElementById('maskedKeyDisplay').textContent = data.maskedKomerceKey || 'Belum diatur';
+        document.getElementById('staffStatusDisplay').textContent = data.hasStaffPin ? 'Aktif' : 'Nonaktif';
+        renderAdminPromoList(data.promos || []);
+        renderAdminMemberList(data.accounts || []);
+        renderAdminAuditList(data.auditLogs || []);
+        populateSettingsForm(data.settings || {});
+        initAdminSizeGuideEditor(data.sizeGuidesMap || {});
+      }
+      renderWeeklySalesChart(data.weeklyStats || []);
+      renderAdminProductList();
+      renderAdminMultiImgPreview();
+      renderAdminOrdersList(data.orders || [], data.ordersMeta || { page: 1, totalPages: 1 });
+    }
+
+    function switchAdminTab(tab) {
+      if (adminRole !== 'OWNER' && ['promos', 'members', 'audit', 'settings'].includes(tab)) { showToast('Khusus Owner'); return; }
+      ['dashboard', 'products', 'promos', 'orders', 'members', 'audit', 'settings'].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById('adminTab' + cap).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tabBtn' + cap);
+        if (btn && !btn.classList.contains('hidden')) {
+          btn.className = (btn.classList.contains('owner-only-el') ? 'owner-only-el ' : '') + (t === tab ? 'pb-3 border-b-2 border-[#0A0A0A] text-[#0A0A0A]' : 'pb-3 border-b-2 border-transparent text-[#595959]');
+        }
+      });
+    }
+
+    function renderWeeklySalesChart(stats) {
+      const ctx = document.getElementById('weeklySalesChart').getContext('2d');
+      if (salesChartInstance) salesChartInstance.destroy();
+      salesChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: { labels: stats.map(s => s.label), datasets: [{ label: 'Omzet (IDR)', data: stats.map(s => s.revenue), backgroundColor: '#0A0A0A' }] },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    function updateAdminCategoryHint() {
+      const k = document.getElementById('pKategori').value;
+      document.getElementById('adminCatGuideHint').textContent = k === 'Perfume' ? 'Perfume: tanpa panduan ukuran.' : k + ' (Apparel): tampilkan panduan ukuran.';
+    }
+    function renderAdminMultiImgPreview() {
+      document.getElementById('adminImgCountLabel').textContent = `${adminProductImages.length}/6`;
+      document.getElementById('adminMultiImgPreview').innerHTML = adminProductImages.map((u, i) =>
+        `<div class="relative w-14 h-16 shrink-0 border"><img src="${escapeHtml(sanitizeUrl(u))}" alt="" width="56" height="64" loading="lazy" decoding="async" class="w-full h-full object-cover"><button type="button" onclick="removeAdminProductImage(${i})" aria-label="Hapus foto" class="absolute top-0 right-0 bg-red-600 text-white text-[11px] px-1">✕</button></div>`
+      ).join('');
+    }
+    function removeAdminProductImage(i) { adminProductImages.splice(i, 1); renderAdminMultiImgPreview(); }
+    function addAdminImageUrlManual() {
+      const u = sanitizeUrl(document.getElementById('pGambarUrlInput').value);
+      if (!u || adminProductImages.length >= 6) return;
+      adminProductImages.push(u); document.getElementById('pGambarUrlInput').value = ''; renderAdminMultiImgPreview();
+    }
+    function handleMultiImageSelect(e) {
+      const files = Array.from(e.target.files || []).slice(0, 6 - adminProductImages.length);
+      files.forEach(file => {
+        if (file.size > 4 * 1024 * 1024) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          google.script.run
+            .withSuccessHandler(res => { adminProductImages.push(res.imageUrl); renderAdminMultiImgPreview(); })
+            .withFailureHandler(err => showToast(friendlyClientError_(err)))
+            .uploadProductImage(adminSessionToken, { base64: ev.target.result.split(',')[1], mimeType: file.type });
+        };
+        r.readAsDataURL(file);
+      });
+      e.target.value = '';
+    }
+
+    function startEditProduct(id) {
+      const p = adminProductsCache.find(x => x.id === id); if (!p) return;
+      document.getElementById('pEditId').value = p.id;
+      document.getElementById('pNama').value = p.nama;
+      document.getElementById('pKategori').value = p.kategori;
+      document.getElementById('pHarga').value = p.hargaDasar || 0;
+      document.getElementById('pModalHpp').value = p.modalHpp || 0;
+      document.getElementById('pStok').value = p.stok;
+      document.getElementById('pBerat').value = p.berat || 220;
+      document.getElementById('pVarian').value = p.varianRaw || '';
+      document.getElementById('pBadge').value = p.badge || '';
+      document.getElementById('pIsNewArrival').checked = !!p.isNewArrival;
+      document.getElementById('pDeskripsi').value = p.deskripsi || '';
+      adminProductImages = (p.gambarUrls || [p.gambarUrl]).slice();
+      renderAdminMultiImgPreview(); updateAdminCategoryHint();
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+    }
+    function resetProductForm() { document.getElementById('productForm').reset(); document.getElementById('pEditId').value = ''; adminProductImages = []; renderAdminMultiImgPreview(); document.getElementById('cancelEditBtn').classList.add('hidden'); }
+
+    function handleSaveProduct(e) {
+      e.preventDefault();
+      if (!adminProductImages.length) { showToast('Upload minimal 1 foto'); return; }
+      google.script.run
+        .withSuccessHandler(() => { resetProductForm(); refreshAdminData(); showToast('Produk disimpan'); })
+        .withFailureHandler(err => showToast(friendlyClientError_(err)))
+        .saveProduct(adminSessionToken, {
+          id: document.getElementById('pEditId').value || null, nama: document.getElementById('pNama').value,
+          kategori: document.getElementById('pKategori').value, harga: document.getElementById('pHarga').value,
+          modalHpp: document.getElementById('pModalHpp').value, stok: document.getElementById('pStok').value,
+          berat: document.getElementById('pBerat').value, varian: document.getElementById('pVarian').value,
+          badge: document.getElementById('pBadge').value, isNewArrival: document.getElementById('pIsNewArrival').checked,
+          gambarUrls: adminProductImages, deskripsi: document.getElementById('pDeskripsi').value
+        });
+    }
+
+    function renderAdminProductList() {
+      document.getElementById('adminProductList').innerHTML = adminProductsCache.map(p => `
+        <div class="flex items-center justify-between border border-[#E5E5E5] p-3 text-xs gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <img src="${escapeHtml(sanitizeUrl(p.gambarUrl))}" alt="" width="44" height="56" loading="lazy" decoding="async" class="w-11 h-14 object-cover bg-[#F4F4F4]">
+            <div class="min-w-0">
+              <div class="font-display font-bold uppercase truncate">${escapeHtml(p.nama)} ${p.status === 'Arsip' ? '(ARSIP)' : ''}</div>
+              <div class="text-[11px] font-mono-num text-[#595959]">${escapeHtml(p.kategori)} • ${formatIDR(p.hargaDasar)} • Stok: ${Number(p.stok)}</div>
+            </div>
+          </div>
+          <div class="flex gap-2 text-[11px] font-semibold uppercase shrink-0">
+            <button onclick="startEditProduct(${jsArg(p.id)})" class="underline">EDIT</button>
+            ${adminRole === 'OWNER' ? `<button onclick="handleToggleArchive(${jsArg(p.id)})" class="underline text-[#595959]">${p.status === 'Arsip' ? 'AKTIFKAN' : 'ARSIP'}</button><button onclick="handleDeleteProduct(${jsArg(p.id)})" class="underline text-red-700">HAPUS</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+    function handleToggleArchive(id) { google.script.run.withSuccessHandler(() => refreshAdminData()).withFailureHandler(e => showToast(friendlyClientError_(e))).toggleProductArchiveAdmin(adminSessionToken, id); }
+    function handleDeleteProduct(id) { if (confirm('Hapus produk?')) google.script.run.withSuccessHandler(() => refreshAdminData()).withFailureHandler(e => showToast(friendlyClientError_(e))).deleteProduct(adminSessionToken, id); }
+
+    function handleSavePromo(e) {
+      e.preventDefault();
+      google.script.run
+        .withSuccessHandler(d => { document.getElementById('promoForm').reset(); applyAdminOverview(d); showToast('Promo disimpan'); })
+        .withFailureHandler(err => showToast(friendlyClientError_(err)))
+        .savePromoAdmin(adminSessionToken, {
+          code: document.getElementById('prCode').value, type: document.getElementById('prType').value,
+          value: document.getElementById('prValue').value, minPurchase: document.getElementById('prMinPurchase').value,
+          maxUses: document.getElementById('prMaxUses').value, expiresAt: document.getElementById('prExpiresAt').value,
+          onePerPhone: document.getElementById('prOnePerPhone').checked, label: document.getElementById('prLabel').value
+        });
+    }
+    function renderAdminPromoList(promos) {
+      document.getElementById('adminPromoList').innerHTML = promos.length ? promos.map(p => `
+        <div class="flex justify-between border border-[#E5E5E5] p-3 text-xs">
+          <div><strong class="font-mono-num">${escapeHtml(p.code)}</strong> — ${escapeHtml(p.label)}<div class="text-[11px] text-[#595959]">Pakai: ${Number(p.usedCount || 0)}/${Number(p.maxUses || 0) || '∞'}</div></div>
+          <button onclick="handleDeletePromo(${jsArg(p.code)})" class="text-red-700 underline text-[11px] font-semibold">HAPUS</button>
+        </div>
+      `).join('') : '<p class="text-xs text-[#595959]">Belum ada promo.</p>';
+    }
+    function handleDeletePromo(code) { if (confirm('Hapus promo?')) google.script.run.withSuccessHandler(applyAdminOverview).withFailureHandler(e => showToast(friendlyClientError_(e))).deletePromoAdmin(adminSessionToken, code); }
+
+    function renderAdminOrdersList(orders, meta) {
+      const el = document.getElementById('adminOrdersList');
+      el.innerHTML = orders.length ? orders.map(o => {
+        const nextAllowed = [o.status].concat(ALLOWED_STATUS_TRANSITIONS[o.status] || []);
+        return `
+        <div class="border border-[#E5E5E5] p-4 text-xs space-y-2">
+          <div class="flex flex-wrap justify-between gap-2">
+            <strong class="font-mono-num">${escapeHtml(o.orderId)} • ${escapeHtml(o.namaPembeli)} (${escapeHtml(o.noWa)})</strong>
+            <div class="flex gap-2 items-center">
+              <select onchange="changeOrderStatus(${jsArg(o.orderId)}, this.value)" ${nextAllowed.length <= 1 ? 'disabled' : ''} class="border px-2 py-1 bg-white">
+                ${nextAllowed.map(st => `<option value="${escapeHtml(st)}" ${o.status === st ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}
+              </select>
+              ${adminRole === 'OWNER' && o.status !== 'Diarsipkan' ? `<button onclick="handleDeleteOrder(${jsArg(o.orderId)})" class="text-red-700 underline text-[11px]">ARSIPKAN</button>` : ''}
+            </div>
+          </div>
+          <div class="text-[#595959]">${escapeHtml(o.tanggal)} — ${escapeHtml(o.alamat)}</div>
+          <div class="font-medium">${escapeHtml(o.kurir)} • ${escapeHtml(o.metodeBayar)} • TOTAL: ${formatIDR(o.totalHarga)}</div>
+          <pre class="bg-[#F8F8F8] border p-2 font-sans text-[11px] whitespace-pre-wrap">${escapeHtml(o.itemsDetail)}</pre>
+          <div class="flex gap-2">
+            <input type="text" id="resiInput_${escapeHtml(o.orderId)}" value="${escapeHtml(o.noResi || '')}" placeholder="No. Resi unik..." class="flex-1 border px-2 py-1 font-mono-num">
+            <button type="button" onclick="handleSendResi(${jsArg(o.orderId)})" class="bg-[#0A0A0A] text-white px-3 py-1 text-[11px] font-semibold uppercase">KIRIM RESI</button>
+          </div>
+        </div>`;
+      }).join('') : '<p class="text-xs text-[#595959] text-center py-6">Tidak ada pesanan.</p>';
+      document.getElementById('ordersPagination').innerHTML = `
+        <button type="button" ${meta.page <= 1 ? 'disabled' : ''} onclick="applyOrderFilters(${meta.page - 1})" class="border px-3 py-1 disabled:opacity-40">←</button>
+        <span class="font-mono-num">Hal ${meta.page}/${meta.totalPages} (${meta.total})</span>
+        <button type="button" ${meta.page >= meta.totalPages ? 'disabled' : ''} onclick="applyOrderFilters(${meta.page + 1})" class="border px-3 py-1 disabled:opacity-40">→</button>
+      `;
+    }
+
+    function changeOrderStatus(id, st) {
+      google.script.run.withSuccessHandler(() => { showToast('Status diperbarui'); refreshAdminData(); }).withFailureHandler(e => { showToast(friendlyClientError_(e)); refreshAdminData(); }).updateOrderStatus(adminSessionToken, id, st);
+    }
+    function handleSendResi(id) {
+      const inp = document.getElementById('resiInput_' + id);
+      if (!inp || !inp.value.trim()) return;
+      google.script.run.withSuccessHandler(r => { applyAdminOverview(r.overview); showToast(r.message); }).withFailureHandler(e => showToast(friendlyClientError_(e))).updateOrderResiAdmin(adminSessionToken, id, inp.value.trim(), true);
+    }
+    function handleDeleteOrder(id) { if (confirm('Arsipkan pesanan ini?')) google.script.run.withSuccessHandler(applyAdminOverview).withFailureHandler(e => showToast(friendlyClientError_(e))).deleteOrderAdmin(adminSessionToken, id); }
+
+    function csvCell_(v) {
+      let s = String(v == null ? '' : v).replace(/\r?\n/g, ' ');
+      if (/^[=+\-@]/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    function exportOrdersCsv() {
+      const headers = ['OrderID','Tanggal','Nama','WA','Status','Metode','Kurir','Ongkir','Total','Resi'];
+      const rows = [headers.join(',')].concat(adminOrdersCache.map(o => [o.orderId, o.tanggal, o.namaPembeli, o.noWa, o.status, o.metodeBayar, o.kurir, o.ongkir, o.totalHarga, o.noResi].map(csvCell_).join(',')));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'orders-' + new Date().toISOString().slice(0, 10) + '.csv';
+      a.click();
+    }
+
+    function renderAdminMemberList(accounts) {
+      document.getElementById('adminMemberList').innerHTML = accounts.length ? accounts.map(m => `
+        <div class="flex justify-between border border-[#E5E5E5] p-3 text-xs">
+          <div><strong>${escapeHtml(m.nama)}</strong> <span class="font-mono-num text-[#595959]">(${escapeHtml(m.accountId)})</span><div class="text-[11px] font-mono-num text-[#595959]">WA: ${escapeHtml(m.noWa)} • ${escapeHtml(m.email)}</div></div>
+          <button onclick="handleDeleteAccount(${jsArg(m.accountId)})" class="text-red-700 underline text-[11px] font-semibold">HAPUS</button>
+        </div>
+      `).join('') : '<p class="text-xs text-[#595959]">Belum ada akun.</p>';
+    }
+    function handleDeleteAccount(id) { if (confirm('Hapus akun ini?')) google.script.run.withSuccessHandler(applyAdminOverview).withFailureHandler(e => showToast(friendlyClientError_(e))).deleteAccountAdmin(adminSessionToken, id); }
+
+    function renderAdminAuditList(logs) {
+      document.getElementById('adminAuditList').innerHTML = logs.map(l => `<div class="border-b py-1.5"><strong>[${escapeHtml(l.role)}] ${escapeHtml(l.event)}</strong> — ${escapeHtml(l.waktu)} — ${escapeHtml(l.detail)}</div>`).join('');
+    }
+
+    function populateSettingsForm(s) {
+      const map = { setStoreName: 'StoreName', setNavBrandName: 'NavBrandName', setWaAdmin: 'WhatsAppAdmin', setCsPhone: 'CustomerServicePhone', setOwnerEmail: 'OwnerEmail', setActiveCouriers: 'ActiveCouriers', setAllowInstant: 'AllowInstantCourierFallback', setLowStock: 'LowStockThreshold', setCheckoutEnabled: 'CheckoutEnabled', setUsdAutoMode: 'UsdAutoMode', setUsdSpread: 'UsdSpreadPercent', setUsdRate: 'UsdExchangeRate', setTurnstileSiteKey: 'TurnstileSiteKey', setHeroPoster: 'HeroPosterUrl', setHeroVideo: 'HeroVideoUrl', setAnnouncement: 'AnnouncementText', setHeroSubtitle: 'HeroSubtitle', setBankBca: 'BankBcaAccount', setEwallet: 'EwalletAccount', setQrisRaw: 'QrisRawString', setPolicyTerms: 'PolicyTerms', setPolicyReturn: 'PolicyReturn', setPolicyShipping: 'PolicyShipping', setPolicyAbout: 'PolicyAbout', setPolicyFaq: 'PolicyFaq', setPolicyPrivacyExtra: 'PolicyPrivacyExtra' };
+      Object.keys(map).forEach(id => { const el = document.getElementById(id); if (el) el.value = s[map[id]] || ''; });
+    }
+    function handleSaveSettings(e) {
+      e.preventDefault();
+      const map = { setStoreName: 'StoreName', setNavBrandName: 'NavBrandName', setWaAdmin: 'WhatsAppAdmin', setCsPhone: 'CustomerServicePhone', setOwnerEmail: 'OwnerEmail', setActiveCouriers: 'ActiveCouriers', setAllowInstant: 'AllowInstantCourierFallback', setLowStock: 'LowStockThreshold', setCheckoutEnabled: 'CheckoutEnabled', setUsdAutoMode: 'UsdAutoMode', setUsdSpread: 'UsdSpreadPercent', setUsdRate: 'UsdExchangeRate', setTurnstileSiteKey: 'TurnstileSiteKey', setHeroPoster: 'HeroPosterUrl', setHeroVideo: 'HeroVideoUrl', setAnnouncement: 'AnnouncementText', setHeroSubtitle: 'HeroSubtitle', setBankBca: 'BankBcaAccount', setEwallet: 'EwalletAccount', setQrisRaw: 'QrisRawString', setPolicyTerms: 'PolicyTerms', setPolicyReturn: 'PolicyReturn', setPolicyShipping: 'PolicyShipping', setPolicyAbout: 'PolicyAbout', setPolicyFaq: 'PolicyFaq', setPolicyPrivacyExtra: 'PolicyPrivacyExtra' };
+      const payload = {};
+      Object.keys(map).forEach(id => { const el = document.getElementById(id); if (el) payload[map[id]] = el.value; });
+      google.script.run.withSuccessHandler(d => { applyAdminOverview(d); showToast('Pengaturan disimpan'); }).withFailureHandler(err => showToast(friendlyClientError_(err))).saveStoreSettingsAdmin(adminSessionToken, payload);
+    }
+
+    function handleHeroPosterUpload(e) {
+      const file = e.target.files && e.target.files[0]; if (!file || file.size > 4 * 1024 * 1024) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        google.script.run
+          .withSuccessHandler(res => { document.getElementById('setHeroPoster').value = res.imageUrl; document.getElementById('heroUploadStatus').textContent = '✓ Background diperbarui'; initStore(res.storeData); })
+          .withFailureHandler(err => showToast(friendlyClientError_(err)))
+          .uploadHeroPosterImage(adminSessionToken, { base64: ev.target.result.split(',')[1], mimeType: file.type });
+      };
+      r.readAsDataURL(file); e.target.value = '';
+    }
+    function handleSyncExchangeRate() { google.script.run.withSuccessHandler(r => { applyAdminOverview(r.overview); showToast('Kurs disinkronkan'); }).withFailureHandler(e => showToast(friendlyClientError_(e))).syncExchangeRateAdmin(adminSessionToken); }
+    function handleUpdateApiKey(e) { e.preventDefault(); google.script.run.withSuccessHandler(d => { document.getElementById('newApiKeyInput').value = ''; applyAdminOverview(d); showToast('API Key diperbarui'); }).withFailureHandler(err => showToast(friendlyClientError_(err))).updateKomerceApiKeyAdmin(adminSessionToken, document.getElementById('newApiKeyInput').value.trim()); }
+    function handleChangePin(e) {
+      e.preventDefault();
+      const np = document.getElementById('newPinInput').value;
+      if (np !== document.getElementById('confirmPinInput').value) { showToast('Konfirmasi PIN tidak cocok'); return; }
+      google.script.run.withSuccessHandler(() => { document.getElementById('changePinForm').reset(); showToast('PIN Owner diperbarui'); }).withFailureHandler(err => showToast(friendlyClientError_(err))).changeAdminPin(adminSessionToken, document.getElementById('oldPinInput').value, np);
+    }
+    function handleSetStaffPin(e) { e.preventDefault(); google.script.run.withSuccessHandler(d => { document.getElementById('staffPinForm').reset(); applyAdminOverview(d); showToast('PIN Staff diperbarui'); }).withFailureHandler(err => showToast(friendlyClientError_(err))).setStaffPinAdmin(adminSessionToken, document.getElementById('staffPinInput').value.trim()); }
+    function handleExportBackup() {
+      google.script.run.withSuccessHandler(res => {
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(res.snap, null, 2)], { type: 'application/json' })); a.download = res.fileName; a.click();
+        showToast('Backup tersimpan ke Drive & diunduh');
+      }).withFailureHandler(e => showToast(friendlyClientError_(e))).exportBackupAdmin(adminSessionToken);
+    }
+    function handleCleanTestData() {
+      google.script.run.withSuccessHandler(res => {
+        const info = `Ditemukan data uji — Orders: ${res.testOrders.length}, Akun: ${res.testAccounts.length}, Promo: ${res.testPromos.length}. Ketik HAPUS untuk menghapus permanen:`;
+        const ans = prompt(info);
+        if (ans === 'HAPUS') {
+          google.script.run.withSuccessHandler(r2 => { refreshAdminData(); showToast(`Terhapus: ${r2.deletedOrders} order, ${r2.deletedAccounts} akun`); }).withFailureHandler(e => showToast(friendlyClientError_(e))).cleanTestData(adminSessionToken, 'HAPUS');
+        }
+      }).withFailureHandler(e => showToast(friendlyClientError_(e))).cleanTestData(adminSessionToken, '');
+    }
+
+    function initAdminSizeGuideEditor(map) {
+      const sel = document.getElementById('sgCategorySelect');
+      adminSizeGuidesMap = {};
+      APPAREL_CATEGORIES_UI.forEach(c => { adminSizeGuidesMap[c] = (map[c] || storeConfig.defaultApparelSizeGuide || []).map(r => Object.assign({}, r)); });
+      sel.innerHTML = APPAREL_CATEGORIES_UI.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      renderAdminSizeGuideRows();
+    }
+    function renderAdminSizeGuideRows() {
+      const cat = document.getElementById('sgCategorySelect').value;
+      document.getElementById('sgEditorTbody').innerHTML = (adminSizeGuidesMap[cat] || []).map((r, i) => `
+        <tr>
+          <td><input data-sg-col="size" data-sg-idx="${i}" value="${escapeHtml(r.size)}" class="w-10 border px-1"></td>
+          <td><input data-sg-col="chest" data-sg-idx="${i}" value="${escapeHtml(r.chest)}" class="w-16 border px-1"></td>
+          <td><input data-sg-col="length" data-sg-idx="${i}" value="${escapeHtml(r.length)}" class="w-16 border px-1"></td>
+          <td><input data-sg-col="sleeve" data-sg-idx="${i}" value="${escapeHtml(r.sleeve)}" class="w-16 border px-1"></td>
+          <td><button type="button" onclick="removeAdminSizeGuideRow(${i})" class="text-red-700 px-1">✕</button></td>
+        </tr>
+      `).join('');
+    }
+    function collectSgRows_() {
+      const m = {};
+      document.querySelectorAll('#sgEditorTbody input[data-sg-col]').forEach(inp => {
+        const i = inp.dataset.sgIdx; if (!m[i]) m[i] = { size: '', chest: '', length: '', sleeve: '' };
+        m[i][inp.dataset.sgCol] = inp.value.trim();
+      });
+      return Object.keys(m).sort((a, b) => Number(a) - Number(b)).map(k => m[k]).filter(r => r.size);
+    }
+    function addAdminSizeGuideRow() { const c = document.getElementById('sgCategorySelect').value; adminSizeGuidesMap[c] = collectSgRows_(); adminSizeGuidesMap[c].push({ size: '', chest: '', length: '', sleeve: '' }); renderAdminSizeGuideRows(); }
+    function removeAdminSizeGuideRow(i) { const c = document.getElementById('sgCategorySelect').value; const r = collectSgRows_(); r.splice(i, 1); adminSizeGuidesMap[c] = r; renderAdminSizeGuideRows(); }
+    function handleSaveSizeGuides() {
+      const c = document.getElementById('sgCategorySelect').value; const payload = {}; payload[c] = collectSgRows_();
+      google.script.run.withSuccessHandler(r => { if (r.storeData) initStore(r.storeData); showToast('Panduan ukuran disimpan'); }).withFailureHandler(e => showToast(friendlyClientError_(e))).saveSizeGuidesAdmin(adminSessionToken, payload);
+    }
+    function togglePasswordVisibility(id, btn) {
+      const el = document.getElementById(id); if (!el) return;
+      const hide = el.type === 'password'; el.type = hide ? 'text' : 'password';
+      if (btn) btn.textContent = hide ? 'HIDE' : 'SHOW';
+    }
+  </script>
+</body>
+</html>
