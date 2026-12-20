@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self';">
   <meta name="description" content="Nothing Rulles Origins (NTHRLS Origins) — Toko parfum dan apparel custom asal Bogor.">
   <meta name="theme-color" content="#0A0A0A">
   <meta property="og:title" content="Nothing Rulles Origins">
@@ -425,6 +426,17 @@
             </form>
           </div>
           <div class="bg-white border border-[#E5E5E5] p-5 space-y-2">
+            <h3 class="font-display text-sm font-bold uppercase">TURNSTILE SECRET KEY</h3>
+            <p class="text-[11px] font-mono-num text-[#595959]">Aktif: <strong id="maskedTurnstileDisplay">Nonaktif</strong></p>
+            <form onsubmit="handleUpdateTurnstileSecret(event)" class="space-y-2">
+              <div class="relative flex items-center">
+                <input type="password" id="newTurnstileSecretInput" placeholder="Secret Key (kosong=nonaktif)" class="w-full border border-[#D4D4D4] px-3 py-2 pr-14">
+                <button type="button" onclick="togglePasswordVisibility('newTurnstileSecretInput', this)" class="absolute right-2.5 text-[11px] font-semibold text-[#595959]">SHOW</button>
+              </div>
+              <button type="submit" id="btnSaveTurnstileSecret" class="w-full border border-[#0A0A0A] py-2 text-[11px] font-semibold uppercase">SIMPAN SECRET KEY</button>
+            </form>
+          </div>
+          <div class="bg-white border border-[#E5E5E5] p-5 space-y-2">
             <h3 class="font-display text-sm font-bold uppercase">GANTI PIN OWNER (MIN 12)</h3>
             <form id="changePinForm" onsubmit="handleChangePin(event)" class="space-y-2">
               <div class="relative flex items-center"><input type="password" id="oldPinInput" required placeholder="PIN lama" class="w-full border border-[#D4D4D4] px-3 py-2 pr-14"><button type="button" onclick="togglePasswordVisibility('oldPinInput', this)" class="absolute right-2.5 text-[11px] font-semibold text-[#595959]">SHOW</button></div>
@@ -763,10 +775,16 @@
                 else console.error(cfgErr);
                 return;
               }
+              var reqMeta = {
+                tz: (function(){ try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){ return ''; } })(),
+                lang: navigator.language || '',
+                scr: (screen && screen.width && screen.height) ? (screen.width + 'x' + screen.height) : '',
+                ua: (navigator.userAgent || '').substring(0, 80)
+              };
               fetch(GAS_WEB_APP_URL, {
                 method: "POST",
                 headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify({ fn: String(fnName), args: args })
+                body: JSON.stringify({ fn: String(fnName), args: args, meta: reqMeta })
               })
                 .then(function (resp) { return resp.json(); })
                 .then(function (res) {
@@ -876,6 +894,7 @@
     let pdpCaptchaToken = '';
     let turnstileTokens = { checkout: '', account: '', pdp: '' };
     let turnstileLoaded = false;
+    let turnstileWidgetIds = { checkout: null, account: null, pdp: null };
     let liveChatMessages = [];
     let liveChatInitialized = false;
     let lastOrderNominal = 0;
@@ -1124,7 +1143,9 @@
 
     function handlePdpRequest(e) {
       e.preventDefault();
-      const ans = storeConfig.turnstileSiteKey ? turnstileTokens.pdp : document.getElementById('pdpCaptchaAnswer').value;
+      const useTurnstile = !!storeConfig.turnstileEnabled;
+      const ans = useTurnstile ? turnstileTokens.pdp : document.getElementById('pdpCaptchaAnswer').value;
+      if (useTurnstile && !ans) { showToast('Selesaikan verifikasi Turnstile terlebih dahulu'); return; }
       const btn = document.getElementById('btnSubmitPdp');
       btn.disabled = true; btn.textContent = 'MENGIRIM...';
       google.script.run
@@ -1403,20 +1424,46 @@
       setTimeout(() => appendLiveChatMessage('bot', reply), 200);
     }
 
+    function ensureTurnstileScript_(cb) {
+      if (window.turnstile) { cb(true); return; }
+      if (!turnstileLoaded) {
+        turnstileLoaded = true;
+        const sc = document.createElement('script');
+        sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        sc.async = true; sc.defer = true;
+        document.head.appendChild(sc);
+      }
+      let tries = 0;
+      const timer = setInterval(() => {
+        tries++;
+        if (window.turnstile) { clearInterval(timer); cb(true); }
+        else if (tries >= 25) { clearInterval(timer); cb(false); }
+      }, 200);
+    }
+
     function loadCaptcha(target) {
       const slotMap = { checkout: ['checkoutTurnstileSlot', 'checkoutMathWrap', 'captchaQuestion', 'captchaAnswer'], account: ['accountTurnstileSlot', 'accountMathWrap', 'accCaptchaQuestion', 'accCaptchaAnswer'], pdp: ['pdpTurnstileSlot', 'pdpMathWrap', 'pdpCaptchaQuestion', 'pdpCaptchaAnswer'] };
       const [tSlot, mWrap, qId, aId] = slotMap[target] || slotMap.checkout;
       turnstileTokens[target] = '';
       document.getElementById(aId).value = '';
       google.script.run.withSuccessHandler(res => {
-        if (res.mode === 'turnstile' && res.siteKey && window.turnstile) {
-          document.getElementById(mWrap).classList.add('hidden');
-          const el = document.getElementById(tSlot); el.innerHTML = '';
-          window.turnstile.render(el, { sitekey: res.siteKey, callback: tok => { turnstileTokens[target] = tok; } });
-          if (target === 'account') accountCaptchaToken = 'turnstile';
-          else if (target === 'pdp') pdpCaptchaToken = 'turnstile';
-          else checkoutCaptchaToken = 'turnstile';
+        if (res.mode === 'turnstile' && res.siteKey) {
+          ensureTurnstileScript_(ready => {
+            if (!ready || !window.turnstile) { showToast('Gagal memuat Turnstile. Muat ulang halaman.'); return; }
+            document.getElementById(mWrap).classList.add('hidden');
+            const el = document.getElementById(tSlot); el.innerHTML = '';
+            turnstileWidgetIds[target] = window.turnstile.render(el, {
+              sitekey: res.siteKey,
+              callback: tok => { turnstileTokens[target] = tok; },
+              'expired-callback': () => { turnstileTokens[target] = ''; },
+              'error-callback': () => { turnstileTokens[target] = ''; }
+            });
+            if (target === 'account') accountCaptchaToken = 'turnstile';
+            else if (target === 'pdp') pdpCaptchaToken = 'turnstile';
+            else checkoutCaptchaToken = 'turnstile';
+          });
         } else {
+          document.getElementById(tSlot).innerHTML = '';
           document.getElementById(mWrap).classList.remove('hidden');
           document.getElementById(qId).textContent = res.question;
           if (target === 'account') accountCaptchaToken = res.token;
@@ -1581,7 +1628,9 @@
       e.preventDefault();
       const country = document.getElementById('shippingCountrySelect').value;
       if (country === 'ID' && (!selectedShippingObj || !shippingQuoteToken)) { showToast('Pilih tujuan & kurir dulu'); return; }
-      const ans = storeConfig.turnstileSiteKey ? turnstileTokens.checkout : document.getElementById('captchaAnswer').value;
+      const useTurnstile = !!storeConfig.turnstileEnabled;
+      const ans = useTurnstile ? turnstileTokens.checkout : document.getElementById('captchaAnswer').value;
+      if (useTurnstile && !ans) { showToast('Selesaikan verifikasi Turnstile terlebih dahulu'); return; }
       const btn = document.getElementById('submitOrderBtn');
       btn.disabled = true; btn.textContent = 'MEMPROSES...';
       const addrVal = document.getElementById('custAddress').value;
@@ -1721,7 +1770,9 @@
 
     function handleCustomerRegister(e) {
       e.preventDefault();
-      const ans = storeConfig.turnstileSiteKey ? turnstileTokens.account : document.getElementById('accCaptchaAnswer').value;
+      const useTurnstile = !!storeConfig.turnstileEnabled;
+      const ans = useTurnstile ? turnstileTokens.account : document.getElementById('accCaptchaAnswer').value;
+      if (useTurnstile && !ans) { showToast('Selesaikan verifikasi Turnstile terlebih dahulu'); return; }
       const btn = document.getElementById('btnCustomerRegister'); btn.disabled = true; btn.textContent = '...';
       google.script.run
         .withSuccessHandler(res => {
@@ -1861,6 +1912,7 @@
 
       if (adminRole === 'OWNER') {
         document.getElementById('maskedKeyDisplay').textContent = data.maskedKomerceKey || 'Belum diatur';
+        document.getElementById('maskedTurnstileDisplay').textContent = data.maskedTurnstileSecret || 'Nonaktif';
         document.getElementById('staffStatusDisplay').textContent = data.hasStaffPin ? 'Aktif' : 'Nonaktif';
         renderAdminPromoList(data.promos || []);
         renderAdminMemberList(data.accounts || []);
@@ -2099,6 +2151,7 @@
     }
     function handleSyncExchangeRate() { google.script.run.withSuccessHandler(r => { applyAdminOverview(r.overview); showToast('Kurs disinkronkan'); }).withFailureHandler(e => showToast(friendlyClientError_(e))).syncExchangeRateAdmin(adminSessionToken); }
     function handleUpdateApiKey(e) { e.preventDefault(); google.script.run.withSuccessHandler(d => { document.getElementById('newApiKeyInput').value = ''; applyAdminOverview(d); showToast('API Key diperbarui'); }).withFailureHandler(err => showToast(friendlyClientError_(err))).updateKomerceApiKeyAdmin(adminSessionToken, document.getElementById('newApiKeyInput').value.trim()); }
+    function handleUpdateTurnstileSecret(e) { e.preventDefault(); google.script.run.withSuccessHandler(d => { document.getElementById('newTurnstileSecretInput').value = ''; applyAdminOverview(d); showToast('Turnstile Secret Key diperbarui'); }).withFailureHandler(err => showToast(friendlyClientError_(err))).updateTurnstileSecretKeyAdmin(adminSessionToken, document.getElementById('newTurnstileSecretInput').value.trim()); }
     function handleChangePin(e) {
       e.preventDefault();
       const np = document.getElementById('newPinInput').value;
